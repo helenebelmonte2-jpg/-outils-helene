@@ -117,6 +117,7 @@ Règles des stories qui marchent (à appliquer) :
 - **Interaction sur chaque série** : quiz Vrai/Faux sur l'idée reçue, puis réponse sur la story suivante (effet suspense, et les réponses boostent la portée).
 - Face caméra dès que possible (elle filme la réponse « En réalité… »).
 - 5 à 8 stories par jour maximum, avec un CTA « écris-moi DÉCLIC » en message.
+- **Hélène ne partage pas ses Reels en story (28/11)** : ne plus le proposer.
 - Idées reçues encore inutilisées pour les prochains mardis : « Il faut supprimer le pain et les féculents », « Il faut faire beaucoup de sport pour perdre du poids ».
 
 ## Contenus déjà créés (à retrouver quand elle les redemande)
