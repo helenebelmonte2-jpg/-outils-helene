@@ -73,7 +73,7 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **Contenu : 1 TOFU + 1 MOFU par jour.** MOFU = vidéos de 45 s à 1 min 30 de valeur, découpées dans ses vidéos YouTube (modèle de reels envoyé par Jonathan, style Alex Lavrie).
 - **Bio** : jamais de lien Calendly. Promesse + CTA vers sa vidéo YouTube. Calendly seulement en privé.
 - **Stories** : toujours un hook en 1re story. Montrer son style de vie (sport, assiette, batch cooking du dimanche). Préciser que la marche suffit pour perdre du poids. Sondages, puis conversations avec celles qui répondent.
-- **Prospection, dans l'ordre** : commentaires MOFU, réponses aux stories, nouveaux abonnés, relances. Trame : problématique → je creuse → valeur → important et urgent → appel.
+- **Prospection, dans l'ordre** : commentaires MOFU, réponses aux stories, nouveaux abonnés, relances. **Hélène (29/11) : ne veut PAS prospecter les gens qu'elle connaît** (entourage) → seulement des inconnues (likes, commentaires, abonnées, groupes Facebook). Trame : problématique → je creuse → valeur → important et urgent → appel.
 - **Message de bienvenue** (validé par Jonathan) : parler de l'objectif de perte de poids, pas de « se sentir bien dans son corps ». Séquence complète dans `fiches/messages_nouveaux_abonnes.html`.
 - **Parler de perte de poids, pas de prise de masse** : elles veulent perdre leur petit ventre, rentrer dans un 36-38.
 - Outils : **Fathom connecté à Claude (28/11)** (appels enregistrés : Claude lit résumés et transcriptions ; récap PDF après chaque appel dans `business/appels/`) et Metricool (programmation, dossiers Drive TOFU et MOFU).
