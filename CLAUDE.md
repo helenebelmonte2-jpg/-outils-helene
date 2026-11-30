@@ -50,6 +50,13 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **ManyChat** (25/11) : pas de connecteur ManyChat disponible pour Claude ; Hélène configure elle-même l'automatisation (mot-clé en commentaire → message privé). Mot-clé du Reel « Autorisé ou pas » : GUIDE. Message de réponse au mot-clé GUIDE : `fiches/message_mot_cle_GUIDE.txt` (guide des aliments qui calent + question « ton plus gros défi ? »).
 - Presque 0 commentaire et 0 partage : le CTA « DÉCLIC » ne convertit pas encore (il faut le dire à l'oral et l'écrire à l'écran, et automatiser la réponse).
 
+## Check Instagram du 30/11/2026 (captures d'écran)
+- **538 abonnés** (+20 depuis le 23/11), 47 publications ; 30 jours : **91 500 vues** (-69,9 % vs période précédente, qui contenait le pic Concombre), **+107 abonnés nets**.
+- **TOFU « Mythe ou vérité » : 5 332 vues** en 2 jours → format plein écran + gros texte = ce qui marche (confirme Concombre 14,5 K, 16H 3 773, Fromage râpé 2 719, Cru/cuit 1 737, Café sans sucre 1 456, Protéines 1 419). « Autorisé ou pas » : 789.
+- **MOFU option C : 140 à 290 vues** (J7 277, J5 203, MOFU 5 224, MOFU 4 204, MOFU 6 162, MOFU 3 288). Normal pour du MOFU (rôle : convertir les abonnées, pas toucher du monde), mais bilan des 4 premiers fait → **proposer un test option A ou un MOFU recadré plein écran vertical**. Juger les MOFU sur commentaires / DM, pas sur les vues.
+- Carrousel « Mon histoire » épinglé : 153 vues seulement.
+- Bio : contient encore « jusqu'à 10 kg en moins de 90 jours » (à lui signaler : OK pour la promesse ? la règle « pas de 10 kg » visait son histoire).
+
 ## Parcours d'Hélène (ses mots, 23/11/2026)
 - Aide-soignante (encore aujourd'hui, horaires de soignante). Diplôme d'État 2009, EHPAD, HAD, puis préleveuse en labo (2019-2023).
 - Très complexée adolescente, a pris beaucoup de poids au lycée.
