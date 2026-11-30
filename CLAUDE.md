@@ -58,6 +58,13 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **Non-abonnées : ≈ 91 %** (7 837 vues d'abonnées sur 91 501 ; vues des abonnées +43 %) ; 55 721 comptes touchés ; +124 abonnées gagnées (+107 net). Reels = 87 K vues (surtout non-abonnées), stories = 4,9 K (≈ 60-95 vues par story, normal). « Mythe ou vérité » : 8 likes, **8 commentaires**, 1 repartage (1er Reel qui fait commenter).
 - Bio : contient encore « jusqu'à 10 kg en moins de 90 jours » (à lui signaler : OK pour la promesse ? la règle « pas de 10 kg » visait son histoire).
 
+## Check Facebook du 30/11/2026 (captures d'écran, 28 jours)
+- **769 812 vues** (+184 %), 466 K spectatrices, **10 K interactions** (+507 %) : 6 454 réactions, **410 partages**, **253 commentaires et réponses**. **+3,3 K abonnés** (+749 %). 100 % des vues viennent des Reels ; **89 % de non-abonnées**. Revenus : 0 $.
+- Vues de 3 s : 368 945 (≈ 48 % des vues) → la moitié décroche avant 3 s : soigner le hook visuel dès la 1re image. Vues de 1 min : 2 787.
+- Pics vers le 13-14/11, le 18/11 et surtout le **23-24/11**. Facebook dit que les vidéos de **45 à 60 s** marchent mieux (+127 % de vues, +518 % d'audience).
+- Conclusion : **Facebook fait ≈ 8 fois plus de vues et ≈ 30 fois plus d'abonnées qu'Instagram** → publier chaque Reel aussi sur Facebook, répondre à tous les commentaires, prospecter les nouvelles abonnées inconnues sur Messenger, automatiser DÉCLIC / GUIDE sur Facebook aussi.
+- À demander : captures des meilleurs Reels Facebook (liste des contenus), profil perso ou page pro ?, la bannière dit encore « 10 kg perdus, jamais repris ».
+
 ## Parcours d'Hélène (ses mots, 23/11/2026)
 - Aide-soignante (encore aujourd'hui, horaires de soignante). Diplôme d'État 2009, EHPAD, HAD, puis préleveuse en labo (2019-2023).
 - Très complexée adolescente, a pris beaucoup de poids au lycée.
