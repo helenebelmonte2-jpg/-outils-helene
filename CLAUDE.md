@@ -63,7 +63,8 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - Vues de 3 s : 368 945 (≈ 48 % des vues) → la moitié décroche avant 3 s : soigner le hook visuel dès la 1re image. Vues de 1 min : 2 787.
 - Pics vers le 13-14/11, le 18/11 et surtout le **23-24/11**. Facebook dit que les vidéos de **45 à 60 s** marchent mieux (+127 % de vues, +518 % d'audience).
 - Conclusion : **Facebook fait ≈ 8 fois plus de vues et ≈ 30 fois plus d'abonnées qu'Instagram** → publier chaque Reel aussi sur Facebook, répondre à tous les commentaires, prospecter les nouvelles abonnées inconnues sur Messenger, automatiser DÉCLIC / GUIDE sur Facebook aussi.
-- À demander : captures des meilleurs Reels Facebook (liste des contenus), profil perso ou page pro ?, la bannière dit encore « 10 kg perdus, jamais repris ».
+- **Page pro** « Helene Belmonte » (catégorie Santé/beauté), **3,9 K followers**, 48 publications, 0 avis. La bannière dit encore « 10 kg perdus, jamais repris » (à lui faire changer ?).
+- **Reel « Café sans sucre » (Ventre / Taille fine) : 310 615 vues, 3 752 j'aime, 190 commentaires, 141 partages** sur Facebook (contre 1 456 sur Instagram) → format à décliner en série (« Ventre ou taille fine ? » avec d'autres aliments). Mythe ou vérité : 27 428 vues en 2 jours (102 j'aime, 6 partages). MOFU J5 : 605 vues en 1 jour (MOFU = peu de vues aussi sur Facebook, normal).
 
 ## Parcours d'Hélène (ses mots, 23/11/2026)
 - Aide-soignante (encore aujourd'hui, horaires de soignante). Diplôme d'État 2009, EHPAD, HAD, puis préleveuse en labo (2019-2023).
