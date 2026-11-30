@@ -4,7 +4,7 @@ STORIES = [
                           ("Tu te prives toute la journée…", 62, "white"),
                           ("et le soir, tu craques.", 62, "white"),
                           ("Ce n'est pas un manque de volonté.", 54, "dark")]},
- {"bg": "dark", "blocs": [("Pour réussir ton rééquilibrage alimentaire, il faut tout changer d'un coup ?", 66, "white"),
+ {"bg": "dark", "blocs": [("Pour réussir ton régime, il faut tout changer d'un coup ?", 66, "white"),
                           ("Vrai ou faux ? 👇", 52, "pink", "b")]},
  {"bg": "pink", "blocs": [("FAUX !", 90, "white"),
                           ("1 seul changement cette semaine :", 56, "white"),
