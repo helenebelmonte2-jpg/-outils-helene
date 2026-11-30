@@ -55,6 +55,7 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **TOFU « Mythe ou vérité » : 5 332 vues** en 2 jours → format plein écran + gros texte = ce qui marche (confirme Concombre 14,5 K, 16H 3 773, Fromage râpé 2 719, Cru/cuit 1 737, Café sans sucre 1 456, Protéines 1 419). « Autorisé ou pas » : 789.
 - **MOFU option C : 140 à 290 vues** (J7 277, J5 203, MOFU 5 224, MOFU 4 204, MOFU 6 162, MOFU 3 288). Normal pour du MOFU (rôle : convertir les abonnées, pas toucher du monde), mais bilan des 4 premiers fait → **proposer un test option A ou un MOFU recadré plein écran vertical**. Juger les MOFU sur commentaires / DM, pas sur les vues.
 - Carrousel « Mon histoire » épinglé : 153 vues seulement.
+- **Non-abonnées : ≈ 91 %** (7 837 vues d'abonnées sur 91 501 ; vues des abonnées +43 %) ; 55 721 comptes touchés ; +124 abonnées gagnées (+107 net). Reels = 87 K vues (surtout non-abonnées), stories = 4,9 K (≈ 60-95 vues par story, normal). « Mythe ou vérité » : 8 likes, **8 commentaires**, 1 repartage (1er Reel qui fait commenter).
 - Bio : contient encore « jusqu'à 10 kg en moins de 90 jours » (à lui signaler : OK pour la promesse ? la règle « pas de 10 kg » visait son histoire).
 
 ## Parcours d'Hélène (ses mots, 23/11/2026)
