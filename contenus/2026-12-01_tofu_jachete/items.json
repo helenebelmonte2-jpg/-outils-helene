@@ -42,7 +42,7 @@
   ]
  ],
  [
-  "Les pommes\nde terre",
+  "Les pommes de terre",
   true,
   6.6,
   7.6,
@@ -73,7 +73,7 @@
   ]
  ],
  [
-  "La pizza\nsurgelée",
+  "La pizza surgelée",
   false,
   8.75,
   10.15,
@@ -100,7 +100,7 @@
   ]
  ],
  [
-  "Le pop-corn\nsalé",
+  "Le pop-corn salé",
   true,
   11.28,
   13.05,
@@ -127,7 +127,7 @@
   ]
  ],
  [
-  "Jus de fruits\nindustriel",
+  "Le jus de fruits",
   false,
   13.75,
   16.05,
@@ -162,7 +162,7 @@
   ]
  ],
  [
-  "Le steak\nhaché 15 %",
+  "Le steak haché 15 %",
   false,
   18.55,
   20.0,
@@ -189,7 +189,7 @@
   ]
  ],
  [
-  "Le steak\nhaché 5 %",
+  "Le steak haché 5 %",
   true,
   22.35,
   23.95,

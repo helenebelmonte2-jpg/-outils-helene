@@ -31,25 +31,37 @@ def shadow_text(im, xy, text, font, fill=WHITE, anchor="la"):
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
     ImageDraw.Draw(im).text(xy, text, font=font, fill=fill, anchor=anchor)
 
-def banner(im):
-    d = ImageDraw.Draw(im); f = XB(64); t = "J'achète ou pas ?"
-    w = d.textlength(t, font=f) + 90; y0 = int(os.environ.get("BANNER_Y", 1440))
-    d.rounded_rectangle(((W - w) / 2, y0, (W + w) / 2, y0 + 110), 34, fill=PINK + (255,))
-    d.text((W / 2, y0 + 55), t, font=f, fill=WHITE, anchor="mm")
-    f2 = XB(50); t2 = "En perte de poids"; w2 = d.textlength(t2, font=f2) + 60
-    d.rounded_rectangle(((W - w2) / 2, y0 + 110, (W + w2) / 2, y0 + 185), 14, fill=BLACK + (255,))
-    d.text((W / 2, y0 + 147), t2, font=f2, fill=WHITE, anchor="mm")
+def header(im, verdict):
+    """Modèle choisi par Hélène (01/12, Reel @celine_beautyfitmum) : titre rose en haut, boutons « J'achète » / « J'achète pas »
+    au niveau du buste (le bon s'allume, l'autre s'efface), nom de l'aliment en gros, sous-titres dans un bandeau noir."""
+    d = ImageDraw.Draw(im); f = XB(86); t = "J'achète/J'achète pas"
+    w = d.textlength(t, font=f) + 90
+    d.rounded_rectangle(((W - w) / 2, 150, (W + w) / 2, 295), 34, fill=PINK + (255,))
+    d.text((W / 2, 222), t, font=f, fill=WHITE, anchor="mm")
+    f2 = XB(56); t2 = "En perte de poids"; w2 = d.textlength(t2, font=f2) + 80
+    d.rounded_rectangle(((W - w2) / 2, 285, (W + w2) / 2, 385), 26, fill=BLACK + (255,))
+    d.text((W / 2, 335), t2, font=f2, fill=WHITE, anchor="mm")
 
-def subtitle(im, text, y=1330):
+def buttons(im, verdict):
+    for txt, x0, x1, on in (("J'achète", 50, 470, verdict in (None, True)), ("J'achète pas", 500, 1030, verdict in (None, False))):
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        grow = 14 if verdict is not None and on else 0
+        d.rounded_rectangle((x0 - grow, 1060 - grow, x1 + grow, 1180 + grow), 30, fill=PINK + (255,))
+        d.text(((x0 + x1) / 2, 1120), txt, font=XB(76 if grow else 70), fill=WHITE, anchor="mm")
+        if not on: lay.putalpha(lay.getchannel("A").point(lambda v: v * 70 // 255))
+        im.alpha_composite(lay)
+
+def subtitle(im, text, y=1460):
     if not text: return
-    d = ImageDraw.Draw(im); f = XB(58); words, lines, cur = text.split(), [], ""
+    d = ImageDraw.Draw(im); f = XB(62); words, lines, cur = text.split(), [], ""
     for w_ in words:
         t = (cur + " " + w_).strip()
-        if d.textlength(t, font=f) > 960 and cur: lines.append(cur); cur = w_
+        if d.textlength(t, font=f) > 900 and cur: lines.append(cur); cur = w_
         else: cur = t
-    lines.append(cur); y -= (len(lines) - 1) * 70
-    for k, ln in enumerate(lines):
-        d.text((W / 2, y + k * 70), ln, font=f, fill=WHITE, anchor="mm", stroke_width=7, stroke_fill=(15, 15, 15))
+    lines.append(cur)
+    w = max(d.textlength(l, font=f) for l in lines) + 60; h = 80 * len(lines) + 30
+    d.rectangle(((W - w) / 2, y - 40, (W + w) / 2, y - 40 + h), fill=(10, 10, 10, 235))
+    for k, ln in enumerate(lines): d.text((W / 2, y + 5 + k * 80), ln, font=f, fill=WHITE, anchor="mm")
 
 def profil_card(im, cy):
     f = os.environ.get("PROFIL")
@@ -66,25 +78,14 @@ def profil_card(im, cy):
 def overlay(name, nom, verdict, img, top=None, carte=False, sub=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if carte: profil_card(im, int(os.environ.get("PROFIL_CY", 1400)))
-    if img:
-        e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((440, 440), Image.LANCZOS)
-        card = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(card)
-        dc.rounded_rectangle((600, 160, 1040, 600), 40, fill=(255, 255, 255, 235))
-        im.alpha_composite(card); im.alpha_composite(e, (600, 160))
     if nom:
-        f = XB(96 if len(nom) <= 10 else 78); lines = nom.split("\n")
-        for k, ln in enumerate(lines): shadow_text(im, (55, 250 + k * 100), ln, f)
-    if verdict is not None:
-        d = ImageDraw.Draw(im); f = XB(70); t = "J'achète ✓" if verdict else "J'achète pas ✗"
-        t = "J'ACHÈTE" if verdict else "J'ACHÈTE PAS"; w = d.textlength(t, font=f) + 70
-        col = (40, 175, 85) if verdict else (225, 45, 55); yy = 250 + 100 * len(nom.split("\n")) + 20
-        d.rounded_rectangle((45, yy, 45 + w, yy + 105), 30, fill=col + (255,))
-        d.text((45 + w / 2, yy + 52), t, font=f, fill=WHITE, anchor="mm")
+        header(im, verdict); buttons(im, verdict)
+        d = ImageDraw.Draw(im); f = XB(104 if len(nom) <= 12 else 86)
+        d.text((W / 2, 1305), nom.replace("\n", " "), font=f, fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=(10, 10, 10))
     if top:
         d = ImageDraw.Draw(im)
         for k, ln in enumerate(top): shadow_text(im, (W / 2, int(os.environ.get("TOP_Y", 330)) + k * 105), ln, XB(80), anchor="mm")
     subtitle(im, sub)
-    if not carte: banner(im)          # à la fin : la carte de profil prend la place du bandeau (sinon elle cache son visage)
     p = f"{T}/{name}.png"; im.save(p); return p
 
 def clean_track(src, name):
