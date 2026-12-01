@@ -69,7 +69,7 @@ def overlay(name, nom, duree, img, top=None, carte=False):
     if top:
         d = ImageDraw.Draw(im)
         for k, ln in enumerate(top): shadow_text(im, (W / 2, int(os.environ.get("TOP_Y", 330)) + k * 105), ln, XB(80), anchor="mm")
-    banner(im)
+    if not carte: banner(im)          # à la fin : la carte de profil prend la place du bandeau (sinon elle cache son visage)
     p = f"{T}/{name}.png"; im.save(p); return p
 
 def clean_track(src, name):
