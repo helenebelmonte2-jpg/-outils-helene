@@ -1,0 +1,206 @@
+[
+ [
+  "L'avocat",
+  false,
+  1.4,
+  3.4,
+  8.7,
+  10.2,
+  "avocat",
+  [
+   [
+    8.7,
+    ""
+   ],
+   [
+    9.15,
+    "Beaucoup trop de calories"
+   ]
+  ]
+ ],
+ [
+  "Le thon",
+  true,
+  4.85,
+  5.5,
+  12.2,
+  14.85,
+  "thon",
+  [
+   [
+    12.2,
+    ""
+   ],
+   [
+    12.6,
+    "Très bonne source de protéines"
+   ],
+   [
+    13.8,
+    "et très peu de calories"
+   ]
+  ]
+ ],
+ [
+  "Les pommes\nde terre",
+  true,
+  6.6,
+  7.6,
+  18.9,
+  25.45,
+  "pdt",
+  [
+   [
+    18.9,
+    ""
+   ],
+   [
+    19.35,
+    "Une des meilleures sources de glucides"
+   ],
+   [
+    21.6,
+    "En plus, c'est rassasiant"
+   ],
+   [
+    22.85,
+    "et très peu calorique"
+   ],
+   [
+    23.4,
+    "Tu peux en manger une grande quantité"
+   ]
+  ]
+ ],
+ [
+  "La pizza\nsurgelée",
+  false,
+  8.75,
+  10.15,
+  32.98,
+  37.85,
+  "pizza",
+  [
+   [
+    32.98,
+    ""
+   ],
+   [
+    33.5,
+    "Personnellement, je préfère me faire plaisir"
+   ],
+   [
+    34.85,
+    "avec un vrai repas"
+   ],
+   [
+    36.0,
+    "comme une pizza au restaurant"
+   ]
+  ]
+ ],
+ [
+  "Le pop-corn\nsalé",
+  true,
+  11.28,
+  13.05,
+  43.7,
+  48.4,
+  "popcorn",
+  [
+   [
+    43.7,
+    ""
+   ],
+   [
+    44.15,
+    "Un snack faible en calories"
+   ],
+   [
+    46.0,
+    "Il est sous-coté"
+   ],
+   [
+    46.9,
+    "Vraiment très bien !"
+   ]
+  ]
+ ],
+ [
+  "Jus de fruits\nindustriel",
+  false,
+  13.75,
+  16.05,
+  53.85,
+  63.7,
+  "jus",
+  [
+   [
+    53.85,
+    ""
+   ],
+   [
+    54.7,
+    "Privilégie les fruits entiers"
+   ],
+   [
+    56.2,
+    "Beaucoup plus rassasiants"
+   ],
+   [
+    58.0,
+    "Beaucoup plus de fibres"
+   ],
+   [
+    59.25,
+    "Et le jus, on ne se rend pas compte"
+   ],
+   [
+    61.1,
+    "On ne s'arrête jamais à une petite quantité"
+   ]
+  ]
+ ],
+ [
+  "Le steak\nhaché 15 %",
+  false,
+  18.55,
+  20.0,
+  75.45,
+  81.15,
+  "steak",
+  [
+   [
+    75.45,
+    ""
+   ],
+   [
+    76.6,
+    "C'est trop gras"
+   ],
+   [
+    77.9,
+    "Il y a mieux :"
+   ],
+   [
+    79.6,
+    "le steak haché 5 %"
+   ]
+  ]
+ ],
+ [
+  "Le steak\nhaché 5 %",
+  true,
+  22.35,
+  23.95,
+  86.9,
+  87.75,
+  "steak",
+  [
+   [
+    86.9,
+    "Du coup… j'achète !"
+   ]
+  ]
+ ]
+]
