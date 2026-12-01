@@ -43,7 +43,8 @@ def header(im, verdict):
     d.text((W / 2, 335), t2, font=f2, fill=WHITE, anchor="mm")
 
 def buttons(im, verdict):
-    for txt, x0, x1, on in (("J'achète", 50, 470, verdict in (None, True)), ("J'achète pas", 500, 1030, verdict in (None, False))):
+    # 01/12 : Hélène veut « J'achète pas » à GAUCHE et « J'achète » à DROITE (côtés de ses mains)
+    for txt, x0, x1, on in (("J'achète pas", 50, 580, verdict in (None, False)), ("J'achète", 610, 1030, verdict in (None, True))):
         lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         grow = 14 if verdict is not None and on else 0
         d.rounded_rectangle((x0 - grow, 1060 - grow, x1 + grow, 1180 + grow), 30, fill=PINK + (255,))
