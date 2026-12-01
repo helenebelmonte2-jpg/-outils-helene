@@ -222,9 +222,13 @@ def clip(i, vt0, dur, png, audio):
     return out
 
 clips = []
-for k, (nom, ok, v0, v1, a0, a1, img, chunks) in enumerate(ITEMS, 1):
+for k, it in enumerate(ITEMS, 1):
+    nom, ok, v0, v1, a0, a1, img, chunks = it[:8]
     vf, vd = vo_tight(k, v0, v1)
-    clips.append(clip(len(clips), pick_listen(vd), vd, overlay(f"q{k}", nom, None, img), (vf, 0.0)))
+    # 01/12 : plan d'écoute = le moment JUSTE AVANT sa réponse (fin donnée en 9e champ) : son geste vers le bouton
+    # arrive en même temps que « J'achète » / « J'achète pas » (avant, un plan pris ailleurs la montrait pointer l'autre bouton)
+    lt = (it[8] - vd) if len(it) > 8 else pick_listen(vd)
+    clips.append(clip(len(clips), lt, vd, overlay(f"q{k}", nom, None, img), (vf, 0.0)))
     ts = [a0] + [c[0] for c in chunks[1:]] + [a1]
     for j, c in enumerate(chunks):
         clips.append(clip(len(clips), ts[j], ts[j + 1] - ts[j], overlay(f"a{k}_{j}", nom, ok, img, sub=c[1]), ("base", ts[j])))
