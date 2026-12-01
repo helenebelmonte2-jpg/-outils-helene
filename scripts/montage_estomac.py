@@ -35,15 +35,28 @@ def banner(im):
     d = ImageDraw.Draw(im); f = XB(58)
     l1, l2 = "Combien de temps ces aliments", "restent dans l'estomac"
     w = max(d.textlength(l1, font=f), d.textlength(l2, font=f)) + 90
-    y0 = 1150
+    y0 = int(os.environ.get("BANNER_Y", 1150))      # 01/12 : Hélène veut le bandeau plus bas → 1420
     d.rounded_rectangle(((W - w) / 2, y0, (W + w) / 2, y0 + 170), 34, fill=PINK + (255,))
     d.text((W / 2, y0 + 50), l1, font=f, fill=WHITE, anchor="mm"); d.text((W / 2, y0 + 120), l2, font=f, fill=WHITE, anchor="mm")
     f2 = XB(54); t = "Je te le dis"; w2 = d.textlength(t, font=f2) + 60
     d.rounded_rectangle(((W - w2) / 2, y0 + 170, (W + w2) / 2, y0 + 250), 14, fill=BLACK + (255,))
     d.text((W / 2, y0 + 210), t, font=f2, fill=WHITE, anchor="mm")
 
-def overlay(name, nom, duree, img, top=None):
+def profil_card(im, cy):
+    f = os.environ.get("PROFIL")
+    if not f: return
+    w = int(os.environ.get("PROFIL_W", 980))
+    pc = Image.open(f).convert("RGB"); h = round(pc.height * w / pc.width)
+    pc = pc.resize((w, h), Image.LANCZOS); x, y = (W - w) // 2, cy - h // 2
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x + 6, y + 12, x + w + 6, y + h + 12), 40, fill=(0, 0, 0, 110))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w, h), 40, fill=255)
+    im.paste(pc, (x, y), m)
+    ImageDraw.Draw(im).rounded_rectangle((x, y, x + w, y + h), 40, outline=PINK, width=6)
+
+def overlay(name, nom, duree, img, top=None, carte=False):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if carte: profil_card(im, int(os.environ.get("PROFIL_CY", 880)))
     if img:
         e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((500, 500), Image.LANCZOS)
         im.alpha_composite(e, (560, 170))
@@ -55,7 +68,7 @@ def overlay(name, nom, duree, img, top=None):
         d.text((50 + w / 2, 505), duree, font=f, fill=PINK, anchor="mm")
     if top:
         d = ImageDraw.Draw(im)
-        for k, ln in enumerate(top): shadow_text(im, (W / 2, 330 + k * 105), ln, XB(80), anchor="mm")
+        for k, ln in enumerate(top): shadow_text(im, (W / 2, int(os.environ.get("TOP_Y", 330)) + k * 105), ln, XB(80), anchor="mm")
     banner(im)
     p = f"{T}/{name}.png"; im.save(p); return p
 
@@ -194,8 +207,9 @@ for k, (nom, duree, v0, v1, a0, a1, img) in enumerate(ITEMS, 1):
     clips.append(clip(len(clips), pick_listen(vd), vd, overlay(f"q{k}", nom, None, img), (vf, 0.0)))
     clips.append(clip(len(clips), a0, a1 - a0, overlay(f"a{k}", nom, duree, img), ("base", a0)))
 FREEZE = False
-for k, (e0, e1, lignes) in enumerate(END, 1):
-    clips.append(clip(len(clips), e0, e1 - e0, overlay(f"e{k}", None, None, None, lignes), ("base", e0)))
+for k, e in enumerate(END, 1):
+    e0, e1, lignes = e[:3]; carte = len(e) > 3 and e[3] == "carte"
+    clips.append(clip(len(clips), e0, e1 - e0, overlay(f"e{k}", None, None, None, lignes, carte), ("base", e0)))
 open(f"{T}/v.txt", "w").write("".join(f"file '{c}'\n" for c in clips))
 open(f"{T}/a.txt", "w").write("".join(f"file '{c[:-4]}.wav'\n" for c in clips))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{T}/v.txt", "-f", "concat", "-safe", "0", "-i", f"{T}/a.txt",
