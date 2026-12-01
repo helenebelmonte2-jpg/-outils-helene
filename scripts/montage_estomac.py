@@ -25,6 +25,7 @@ END = [tuple(x) for x in json.load(open(os.environ["END"]))] if os.environ.get("
 EST = os.environ["EST"]
 
 # ---------- habillage (modèle « Combien de temps ces aliments restent dans l'estomac ») ----------
+BAS = os.environ.get("LAYOUT") == "bas"   # 01/12 : Hélène veut le bandeau en haut et les estomacs en bas
 def shadow_text(im, xy, text, font, fill=WHITE, anchor="la"):
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
     ds.text((xy[0] + 4, xy[1] + 6), text, font=font, fill=(0, 0, 0, 170), anchor=anchor)
@@ -59,16 +60,18 @@ def overlay(name, nom, duree, img, top=None, carte=False):
     if carte: profil_card(im, int(os.environ.get("PROFIL_CY", 880)))
     if img:
         e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((500, 500), Image.LANCZOS)
-        im.alpha_composite(e, (560, 170))
+        im.alpha_composite(e, (560, 170) if not BAS else (560, 1240))
     if nom:
-        f = XB(108 if len(nom) <= 9 else 92); shadow_text(im, (60, 300), nom, f)
+        f = XB(108 if len(nom) <= 9 else 92); shadow_text(im, (60, 300 if not BAS else 1340), nom, f)
     if duree:
         d = ImageDraw.Draw(im); f = XB(84); w = d.textlength(duree, font=f) + 60
-        d.rounded_rectangle((50, 450, 50 + w, 560), 30, fill=WHITE + (255,))
-        d.text((50 + w / 2, 505), duree, font=f, fill=PINK, anchor="mm")
+        yy = 450 if not BAS else 1490
+        d.rounded_rectangle((50, yy, 50 + w, yy + 110), 30, fill=WHITE + (255,))
+        d.text((50 + w / 2, yy + 55), duree, font=f, fill=PINK, anchor="mm")
     if top:
         d = ImageDraw.Draw(im)
-        for k, ln in enumerate(top): shadow_text(im, (W / 2, int(os.environ.get("TOP_Y", 330)) + k * 105), ln, XB(80), anchor="mm")
+        y_top = 330 if (carte or not BAS) else int(os.environ.get("TOP_Y", 1380))   # bandeau en haut → la phrase de fin va en bas
+        for k, ln in enumerate(top): shadow_text(im, (W / 2, y_top + k * 105), ln, XB(80), anchor="mm")
     if not carte: banner(im)          # à la fin : la carte de profil prend la place du bandeau (sinon elle cache son visage)
     p = f"{T}/{name}.png"; im.save(p); return p
 
