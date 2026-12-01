@@ -4,7 +4,7 @@ Mise en page d'après le modèle choisi par Hélène (28/11) : bandeau rose « M
 affirmation en gros texte blanc au niveau du buste.
 Reprend les règles du Reel « Autorisé ou pas » : son nettoyé une fois, jamais d'image figée pendant qu'elle parle,
 images où elle ferme les yeux / regarde ailleurs remplacées, son et image assemblés séparément au échantillon près.
-Usage : python3 montage_mythe.py BASE.mov VOIX.m4a VISAGE.json SORTIE.mp4"""
+Usage : [ITEMS=items.json] python3 montage_mythe.py BASE.mov VOIX.m4a VISAGE.json SORTIE.mp4"""
 import sys, os, re, json, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -30,6 +30,9 @@ ITEMS = [
  ("Les régimes trop stricts font reprendre le poids perdu", 38.72, 42.97, 34.56, 35.42, True),
  ("Manger des légumes à chaque repas aide à être rassasiée", 44.42, 50.06, 27.04, 27.91, True),   # sa vraie réponse (37.29) : tête tournée → « Vérité » de la question 6
 ]
+
+if os.environ.get("ITEMS"):          # autre série (ex. partie 2) : liste JSON [[affirmation, vo0, vo1, rep0, rep1, vérité], …]
+    ITEMS = [tuple(x) for x in json.load(open(os.environ["ITEMS"]))]
 
 # ---------- habillage ----------
 def glow_text(im, xy, text, font, glow, fill=WHITE, alpha=255, anchor="mm"):

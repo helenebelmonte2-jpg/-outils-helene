@@ -1,0 +1,82 @@
+[
+ [
+  "Manger après 20 h fait grossir",
+  1.9,
+  4.2,
+  9.63,
+  10.42,
+  false
+ ],
+ [
+  "Les féculents font grossir",
+  6.0,
+  7.75,
+  19.56,
+  20.35,
+  false
+ ],
+ [
+  "Mal dormir peut te donner plus faim",
+  10.65,
+  13.6,
+  31.96,
+  32.86,
+  true
+ ],
+ [
+  "Les produits « light » font forcément maigrir",
+  17.3,
+  19.9,
+  16.53,
+  17.3,
+  false
+ ],
+ [
+  "Sauter le petit-déjeuner fait maigrir plus vite",
+  21.9,
+  24.8,
+  9.63,
+  10.42,
+  false
+ ],
+ [
+  "Les protéines aident à être rassasiée plus longtemps",
+  26.25,
+  29.7,
+  34.56,
+  35.42,
+  true
+ ],
+ [
+  "Le stress peut faire prendre du poids",
+  31.45,
+  33.65,
+  31.96,
+  32.86,
+  true
+ ],
+ [
+  "Il faut arrêter complètement le sucre pour maigrir",
+  35.5,
+  38.55,
+  19.56,
+  20.35,
+  false
+ ],
+ [
+  "La marche peut suffire pour perdre du poids",
+  40.05,
+  42.15,
+  34.56,
+  35.42,
+  true
+ ],
+ [
+  "Manger des fruits le soir fait grossir",
+  43.65,
+  45.8,
+  16.53,
+  17.3,
+  false
+ ]
+]
