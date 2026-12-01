@@ -136,9 +136,10 @@ SPEAK = [any(SP[max(0, k - 4):k + 5]) for k in range(len(SP))]
 BADQ = [any(BAD[max(0, k - 8):k + 9]) for k in range(len(BAD))]   # plans d'écoute : aucune mauvaise image, avec une marge de 8 images (tête qui se retourne)
 BAD = [b and not (k < len(SPEAK) and SPEAK[k]) for k, b in enumerate(BAD)]   # quand elle parle : jamais figé
 
-FREEZE = True
+FREEZE = True; HOLD = False
 def frame_plan(t0, dur):
     f0 = round(t0 * FFPS); n = round(dur * FFPS); idx = list(range(f0, f0 + n))
+    if HOLD: return [[f0, f0, n - 1]], 0              # fin : dernière image face caméra tenue (elle tournait la tête)
     if not FREEZE: return [[f0, f0 + n - 1, 0]], 0      # fin : ses vraies images, jamais figées
     good = [k for k in idx if k < len(BAD) and not BAD[k]]
     if not good: return [[f0, f0 + n - 1, 0]], 0
@@ -236,6 +237,7 @@ for k, it in enumerate(ITEMS, 1):
 FREEZE = False
 for k, e in enumerate(END, 1):
     e0, e1, lignes = e[:3]; carte = len(e) > 3 and e[3] == "carte"
+    HOLD = "fige" in e
     clips.append(clip(len(clips), e0, e1 - e0, overlay(f"e{k}", None, None, None, lignes, carte), ("base", e0)))
 open(f"{T}/v.txt", "w").write("".join(f"file '{c}'\n" for c in clips))
 open(f"{T}/a.txt", "w").write("".join(f"file '{c[:-4]}.wav'\n" for c in clips))
