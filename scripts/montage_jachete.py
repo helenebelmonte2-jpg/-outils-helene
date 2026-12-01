@@ -51,17 +51,17 @@ def buttons(im, verdict):
         if not on: lay.putalpha(lay.getchannel("A").point(lambda v: v * 70 // 255))
         im.alpha_composite(lay)
 
-def subtitle(im, text, y=1460):
+def subtitle(im, text, y=1440):
     if not text: return
     d = ImageDraw.Draw(im); f = XB(62); words, lines, cur = text.split(), [], ""
     for w_ in words:
         t = (cur + " " + w_).strip()
-        if d.textlength(t, font=f) > 900 and cur: lines.append(cur); cur = w_
+        if d.textlength(t, font=f) > 960 and cur: lines.append(cur); cur = w_
         else: cur = t
     lines.append(cur)
-    w = max(d.textlength(l, font=f) for l in lines) + 60; h = 80 * len(lines) + 30
+    w = max(d.textlength(l, font=f) for l in lines) + 60; h = 72 * len(lines) + 34
     d.rectangle(((W - w) / 2, y - 40, (W + w) / 2, y - 40 + h), fill=(10, 10, 10, 235))
-    for k, ln in enumerate(lines): d.text((W / 2, y + 5 + k * 80), ln, font=f, fill=WHITE, anchor="mm")
+    for k, ln in enumerate(lines): d.text((W / 2, y + 5 + k * 72), ln, font=f, fill=WHITE, anchor="mm")
 
 def profil_card(im, cy):
     f = os.environ.get("PROFIL")
@@ -78,6 +78,10 @@ def profil_card(im, cy):
 def overlay(name, nom, verdict, img, top=None, carte=False, sub=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if carte: profil_card(im, int(os.environ.get("PROFIL_CY", 1400)))
+    if img and os.environ.get("PHOTOS") == "bas":     # 01/12 : « inverse le hook et les photos » → hook en haut, photo de l'aliment en bas
+        e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((290, 290), Image.LANCZOS)
+        card = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(card).rounded_rectangle((385, 1585, 695, 1895), 40, fill=(255, 255, 255, 240))
+        im.alpha_composite(card); im.alpha_composite(e, (395, 1595))
     if nom:
         header(im, verdict); buttons(im, verdict)
         d = ImageDraw.Draw(im); f = XB(104 if len(nom) <= 12 else 86)
