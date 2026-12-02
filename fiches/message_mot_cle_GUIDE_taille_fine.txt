@@ -1,10 +1,11 @@
 Message automatique (ManyChat) quand une personne commente « GUIDE » sous le Reel « Ventre ou taille fine ? » (02/12/2026)
 Règle d'Hélène : on NE donne PAS le guide tout de suite → on lance d'abord la conversation, le guide arrive après sa réponse.
 
-1) Message automatique (ManyChat), tout de suite :
+1) Message automatique (ManyChat), tout de suite (question sur SA problématique, pas seulement le ventre) :
 Coucou 💛 Merci pour ton commentaire !
-Je t'envoie mon guide avec plaisir, mais avant, j'aimerais le rendre utile pour TOI 😊
-Dis-moi : ton ventre, c'est plutôt après les repas, en fin de journée, ou quand tu es stressée ?
+Je t'envoie mon guide avec plaisir, mais avant, j'aimerais qu'il te soit vraiment utile 😊
+Dis-moi : qu'est-ce qui te bloque le plus en ce moment pour perdre du poids ?
+Les grignotages, le manque de temps, les horaires, les envies de sucré le soir… ?
 
 2) Quand elle répond (message écrit par Hélène, à la main) :
 Merci de m'avoir répondu 💛 C'est super fréquent, tu n'es vraiment pas la seule !
