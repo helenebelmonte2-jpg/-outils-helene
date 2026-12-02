@@ -432,3 +432,55 @@ Pas de régime. Pas de frustration. Pas de culpabilité.
 👉 Écris-moi « DÉCLIC » en message sur Instagram (@helene_belmonte) et je t'envoie gratuitement mon test « Quel type de mangeuse es-tu ? »
 🔔 Abonne-toi à la chaîne pour d'autres conseils
 #shorts #pertedepoids #perdredupoids #reequilibragealimentaire #nutrition #sansfrustration #osersechoisir
+
+
+## 22. Les fruits qui accélèrent ou ralentissent ta perte de poids – PARTIE 2
+Fichier : contenus/2026-12-02_reel_fruits_2/reel_fruits_2_v2.mp4
+
+TITRE YOUTUBE : Les fruits qui accélèrent ou ralentissent ta perte de poids (partie 2)
+
+DESCRIPTION :
+Les fruits qui accélèrent ou ralentissent ta perte de poids, PARTIE 2 🍓👇
+
+✅ Accélère : fraise, pamplemousse, poire, framboises, melon, myrtilles
+⚠️ Ralentit : dattes, litchi, figues séchées, cerises, raisins secs, ananas au sirop, abricots secs
+
+Les fruits secs et au sirop, c'est beaucoup de sucre dans très peu de volume : on en mange vite trop, sans être rassasiée.
+Aucun fruit n'est interdit 💛 Ceux qui « ralentissent », on les garde, mais en petite quantité.
+
+Ce n'est pas un manque de volonté si la balance ne bouge pas. C'est souvent juste une question de quantité.
+
+Pas de régime. Pas de frustration. Pas de culpabilité.
+
+👉 Écris-moi « DÉCLIC » en message sur Instagram (@helene_belmonte) et je t'envoie gratuitement mon test « Quel type de mangeuse es-tu ? »
+🔔 Abonne-toi à la chaîne pour d'autres conseils
+#shorts #pertedepoids #perdredupoids #reequilibragealimentaire #nutrition #sansfrustration #osersechoisir
+
+
+## 23. Prise de poids ou perte de poids : les mêmes repas, version légère
+Fichier : contenus/2026-12-02_reel_prise_perte/reel_prise_perte_v3.mp4
+
+TITRE YOUTUBE : Prise de poids ou perte de poids ? Les petits ajustements qui changent tout
+
+DESCRIPTION :
+Prendre du poids ou en perdre… avec les MÊMES repas ? 🤔
+
+Oui ! Ce sont souvent de petits ajustements qui font toute la différence 👇
+
+☀️ Le matin : œuf au plat, cappuccino, granola, pain complet → plus calorique.
+Œuf dur, thé vert, fromage blanc, fruits rouges et framboises → même plaisir, beaucoup plus léger.
+
+🍽️ Le midi : saumon, pâtes, steak haché → poisson blanc, riz, poulet. Et des légumes dans les deux cas 🥦
+
+🍌 La collation : banane + miel → framboises.
+
+🌙 Le soir : steak haché, poulet et fraises → poulet, fromage blanc 0 % et patate douce.
+
+Rien d'interdit. Juste les bons choix, au bon moment 💛
+Ce n'est pas un manque de volonté, c'est une question de méthode.
+
+Pas de régime. Pas de frustration. Pas de culpabilité.
+
+👉 Écris-moi « GUIDE » en message sur Instagram (@helene_belmonte) et je t'envoie gratuitement mon guide des aliments qui calent vraiment.
+🔔 Abonne-toi à la chaîne pour d'autres conseils
+#shorts #pertedepoids #perdredupoids #reequilibragealimentaire #nutrition #sansfrustration #osersechoisir
