@@ -1,0 +1,14 @@
+{
+  "segments": [[11.75, 27.5], [30.7, 33.75]],
+  "fin_debut": 30.7,
+  "repas": [
+    {"label": "LE MATIN", "visible": 11.75, "descente": [13.1, 14.25], "fin": 16.1,
+     "prise": ["croissant", "cereales", "pain_tartine", "jus"], "perte": ["skyr", "avoine", "framboises", "oeuf"]},
+    {"label": "LE MIDI", "visible": 16.1, "descente": [17.25, 18.25], "fin": 19.85,
+     "prise": ["pates_creme", "frites", "soda"], "perte": ["poulet", "riz", "legumes"]},
+    {"label": "LA COLLATION", "visible": 19.85, "descente": [21.1, 22.7], "fin": 25.45,
+     "prise": ["biscuits", "barre", "chips"], "perte": ["pomme", "amandes", "popcorn"]},
+    {"label": "LE SOIR", "visible": 25.45, "descente": [26.0, 26.95], "fin": 99,
+     "prise": ["pizza", "lasagnes", "glace"], "perte": ["poisson", "pdt", "legumes"]}
+  ]
+}
