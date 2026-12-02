@@ -18,3 +18,8 @@ Je comprends tellement… Voici ton guide des aliments qui calent vraiment 👇
 Et pour toi, mon petit conseil : [astuce selon sa réponse]
 
 4) Puis trame habituelle : important et urgent → proposer l'appel découverte offert (voir messages_nouveaux_abonnes.html)
+
+Réponse publique sous le commentaire (ManyChat, « réponse au commentaire ») — en mettre plusieurs pour qu'elles tournent :
+- Je t'ai répondu en privé 💛 Regarde tes messages !
+- C'est envoyé en message privé 📩 Hâte d'échanger avec toi 💛
+- Coucou 💛 Je t'ai écrit en privé, va voir tes messages 😉
