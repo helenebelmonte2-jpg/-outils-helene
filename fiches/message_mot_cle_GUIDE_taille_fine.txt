@@ -1,11 +1,18 @@
 Message automatique (ManyChat) quand une personne commente « GUIDE » sous le Reel « Ventre ou taille fine ? » (02/12/2026)
+Règle d'Hélène : on NE donne PAS le guide tout de suite → on lance d'abord la conversation, le guide arrive après sa réponse.
 
-1) Message envoyé tout de suite :
-Coucou 💛 Merci pour ton commentaire sur mon réel « Ventre ou taille fine » !
-Comme promis, voici mon guide gratuit des aliments qui calent vraiment et qui t'aident à dégonfler le ventre, sans te priver 👇
+1) Message automatique (ManyChat), tout de suite :
+Coucou 💛 Merci pour ton commentaire !
+Je t'envoie mon guide avec plaisir, mais avant, j'aimerais le rendre utile pour TOI 😊
+Dis-moi : ton ventre, c'est plutôt après les repas, en fin de journée, ou quand tu es stressée ?
+
+2) Quand elle répond (message écrit par Hélène, à la main) :
+Merci de m'avoir répondu 💛 C'est super fréquent, tu n'es vraiment pas la seule !
+Et ça dure depuis longtemps ? Tu as déjà essayé des choses pour ça ?
+
+3) Après sa 2e réponse : envoyer le guide + une astuce adaptée :
+Je comprends tellement… Voici ton guide des aliments qui calent vraiment 👇
 [LIEN DU GUIDE]
+Et pour toi, mon petit conseil : [astuce selon sa réponse]
 
-2) Question pour lancer la conversation (2e message) :
-Et toi, ton ventre, c'est plutôt quand ? Après les repas, en fin de journée, ou quand tu es stressée ? Dis-moi, je te donnerai une astuce adaptée 😉
-
-3) Si elle répond → trame habituelle : problématique → je creuse → valeur → important et urgent → appel (voir messages_nouveaux_abonnes.html)
+4) Puis trame habituelle : important et urgent → proposer l'appel découverte offert (voir messages_nouveaux_abonnes.html)
