@@ -411,3 +411,24 @@ Pas de régime. Pas de frustration. Pas de culpabilité.
 🔔 Abonne-toi à la chaîne pour d'autres conseils
 #shorts #pertedepoids #perdredupoids #reequilibragealimentaire #nutrition #sansfrustration #osersechoisir
 
+
+## 21. Les fruits qui accélèrent ou ralentissent ta perte de poids
+Fichier : contenus/reel_fruits/reel_fruits_v5.mp4
+
+TITRE YOUTUBE : Les fruits qui accélèrent ou ralentissent ta perte de poids
+
+DESCRIPTION :
+Ton fruit préféré accélère ou ralentit ta perte de poids ? 🍉👇
+
+✅ Accélère : pastèque, papaye, pomme, kiwi, orange, citron
+⚠️ Ralentit : raisin, mangue, avocat, banane, kaki, noix de coco, pruneau
+
+Attention : aucun fruit n'est interdit ! Ceux qui « ralentissent » sont plus sucrés ou plus caloriques : on les garde, mais en petite quantité 💛
+
+Ce n'est pas un manque de volonté si la balance ne bouge pas. Souvent, c'est juste une question de quantité et de moment.
+
+Pas de régime. Pas de frustration. Pas de culpabilité.
+
+👉 Écris-moi « DÉCLIC » en message sur Instagram (@helene_belmonte) et je t'envoie gratuitement mon test « Quel type de mangeuse es-tu ? »
+🔔 Abonne-toi à la chaîne pour d'autres conseils
+#shorts #pertedepoids #perdredupoids #reequilibragealimentaire #nutrition #sansfrustration #osersechoisir
