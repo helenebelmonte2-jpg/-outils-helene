@@ -1,0 +1,11 @@
+Message automatique (ManyChat) quand une personne commente « GUIDE » sous le Reel « Ventre ou taille fine ? » (02/12/2026)
+
+1) Message envoyé tout de suite :
+Coucou 💛 Merci pour ton commentaire sur mon réel « Ventre ou taille fine » !
+Comme promis, voici mon guide gratuit des aliments qui calent vraiment et qui t'aident à dégonfler le ventre, sans te priver 👇
+[LIEN DU GUIDE]
+
+2) Question pour lancer la conversation (2e message) :
+Et toi, ton ventre, c'est plutôt quand ? Après les repas, en fin de journée, ou quand tu es stressée ? Dis-moi, je te donnerai une astuce adaptée 😉
+
+3) Si elle répond → trame habituelle : problématique → je creuse → valeur → important et urgent → appel (voir messages_nouveaux_abonnes.html)
