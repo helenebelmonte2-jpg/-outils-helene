@@ -52,8 +52,9 @@ def fin_card():
 
 def column(names):
     """Autocollants d'une colonne, chacun dans sa case, centres répartis de haut en bas (position finale)."""
-    n = len(names); bw, bh = (320, 268) if n == 4 else (350, 310)
-    ys = np.linspace(610, 1500, n) if n == 4 else np.linspace(650, 1400, n)
+    n = len(names)
+    bw, bh, y0, y1 = {2: (360, 330, 720, 1150), 3: (350, 310, 650, 1400), 4: (320, 268, 610, 1500), 5: (300, 225, 580, 1540)}[n]
+    ys = np.linspace(y0, y1, n)
     out = []
     for nm, yc in zip(names, ys):
         st = Image.open(f"{ALIM}/{nm}.png").convert("RGBA"); r = min(bw / st.width, bh / st.height)
