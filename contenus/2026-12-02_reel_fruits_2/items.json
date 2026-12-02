@@ -1,0 +1,119 @@
+[
+ [
+  "La fraise",
+  1.37,
+  3.4,
+  2.32,
+  3.22,
+  true,
+  "fraise"
+ ],
+ [
+  "Les dattes",
+  4.55,
+  5.45,
+  4.04,
+  4.62,
+  false,
+  "dattes"
+ ],
+ [
+  "Le pamplemousse",
+  6.0,
+  7.35,
+  5.72,
+  6.34,
+  true,
+  "pamplemousse"
+ ],
+ [
+  "Le litchi",
+  8.3,
+  9.2,
+  7.6,
+  8.2,
+  false,
+  "litchi"
+ ],
+ [
+  "Les figues séchées",
+  10.32,
+  11.52,
+  9.32,
+  9.95,
+  false,
+  "figues"
+ ],
+ [
+  "La poire",
+  12.66,
+  13.48,
+  10.88,
+  11.92,
+  true,
+  "poire"
+ ],
+ [
+  "Les cerises",
+  14.77,
+  15.72,
+  12.9,
+  13.55,
+  false,
+  "cerises"
+ ],
+ [
+  "Les framboises",
+  17.02,
+  18.12,
+  14.48,
+  15.15,
+  true,
+  "framboises"
+ ],
+ [
+  "Les raisins secs",
+  19.53,
+  20.53,
+  16.26,
+  16.8,
+  false,
+  "raisins_secs"
+ ],
+ [
+  "Le melon",
+  21.9,
+  22.8,
+  17.96,
+  18.8,
+  true,
+  "melon"
+ ],
+ [
+  "L'ananas au sirop",
+  24.38,
+  26.95,
+  20.02,
+  20.7,
+  false,
+  "ananas"
+ ],
+ [
+  "Les myrtilles",
+  29.11,
+  29.97,
+  22.12,
+  23.0,
+  true,
+  "myrtilles"
+ ],
+ [
+  "Les abricots secs",
+  31.15,
+  32.68,
+  24.02,
+  24.7,
+  false,
+  "abricots_secs"
+ ]
+]
