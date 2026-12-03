@@ -53,6 +53,31 @@ for k, v in [("Priorité n° 1", "Les appels : 2 à 3 appels de plus par semaine
              ("Prospection", "Uniquement des inconnues : likes, commentaires, nouvelles abonnées, groupes Facebook."), ("Coucher", "21 h – 21 h 30 : on ne sacrifie pas le sommeil 😴")]:
     ws.cell(row=r, column=1, value=k).font = Font(bold=True, color=ROSE); ws.cell(row=r, column=2, value=v); ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=8); r += 1
 
+ws.title = "Semaine type (modèle)"
+
+# 0. Semaine du 07/12 (congés)
+ws = wb.create_sheet("Semaine du 07-12", 0)
+entete(ws, "Ma semaine du 7 au 13 décembre 💛", ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
+       [16, 18, 26, 32, 34, 26, 24, 22], "Semaine de congés du lundi au vendredi : on en profite pour tourner et prendre de l'avance (sans oublier de te reposer 😉).")
+sem = [
+ ["Lundi 7", "Congé", "10 h 45 : ongles 💅", "Sport + messages clientes", "Tournage série « Ventre ou taille fine ? » (4 Reels, changer de haut)", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
+ ["Mardi 8", "11 h – 12 h travail", "", "Tournage vidéo YouTube (« Tu manges peu mais tu ne perds pas de poids ? »)", "30 min prospection + appels découverte", "Préparer les stories de demain", "On dit souvent que… (quiz)", "1 TOFU + 1 MOFU"],
+ ["Mercredi 9", "Congé", "", "Sport + filmer les BOFU (objections)", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "1 TOFU + 1 MOFU"],
+ ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "1 TOFU + 1 MOFU"],
+ ["Vendredi 11", "Congé", "", "Tournage « Mythe ou vérité » partie 3 + « Ça ou ça ? »", "Batch cooking pour le week-end + programmer le week-end sur Metricool", "Préparer les gamelles", "Valeur + CTA", "1 TOFU + 1 MOFU"],
+ ["Samedi 12", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "10 min prospection, puis repos", "Lifestyle", "Programmé (Metricool)"],
+ ["Dimanche 13", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "Remplir « Mes chiffres » (5 min)", "Boîte à questions", "Programmé (Metricool)"]]
+lignes(ws, sem, h=70)
+for i in range(5, 12):
+    ws.cell(row=i, column=1).font = Font(bold=True)
+    t = ws.cell(row=i, column=2).value
+    col = "DFF5E1" if t == "Congé" else (ROSE_CL if "17 h 30" in t else "FFF4D6")
+    ws.cell(row=i, column=2).fill = PatternFill("solid", fgColor=col)
+    if ws.cell(row=i, column=3).value: ws.cell(row=i, column=3).font = Font(bold=True, color=ROSE)
+ws.cell(row=13, column=1, value="Avant ça").font = Font(bold=True, color=ROSE)
+ws.cell(row=13, column=2, value="Vendredi 4 décembre, 18 h : call avec Jonathan 📞 (préparer tes questions)")
+ws.merge_cells("B13:H13")
+
 # 2. Contenus à poster
 ws = wb.create_sheet("Contenus à poster")
 entete(ws, "Mes contenus prêts à poster 🎬", ["Date prévue", "Type", "Contenu", "Instagram", "Facebook", "TikTok", "YouTube Shorts", "Posté ✓"],
@@ -81,7 +106,8 @@ ws[f"I{t}"] = f'=IF(G{t}>0,H{t}/G{t},"")'; ws[f"I{t}"].number_format = "0%"
 # 4. To-do
 ws = wb.create_sheet("To-do")
 entete(ws, "Ma to-do 📝", ["Tâche", "Priorité", "Pour quand", "Fait ✓"], [60, 12, 14, 10])
-todo = [["Activer GUIDE / DÉCLIC dans ManyChat sur chaque Reel (Insta + Facebook)", "Haute", "", ""],
+todo = [["Call avec Jonathan (préparer mes questions : budget avant le prix, MOFU…)", "Haute", "Ven 04/12 – 18 h", ""],
+        ["Activer GUIDE / DÉCLIC dans ManyChat sur chaque Reel (Insta + Facebook)", "Haute", "", ""],
         ["Relancer Samia (paiement)", "Haute", "", ""], ["Répondre à tous les commentaires Facebook", "Haute", "Chaque jour", ""],
         ["Demander prénoms + résultats + accord à mes 2 copines (preuves sociales)", "Moyenne", "", ""],
         ["Filmer les 6 BOFU (objections des appels)", "Moyenne", "", ""], ["Relire le guide à 27 € (brouillon n° 2)", "Moyenne", "", ""],
