@@ -1,0 +1,97 @@
+"""Planning d'organisation d'Hélène (Excel) : semaine type, contenus à poster, chiffres de la semaine, to-do."""
+import sys
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.formatting.rule import CellIsRule
+
+OUT = sys.argv[1]
+ROSE, ROSE_CL, GRIS = "E8508F", "FDE7F0", "F4F4F4"
+fin = Side(style="thin", color="D9D9D9"); B = Border(left=fin, right=fin, top=fin, bottom=fin)
+H = Font(bold=True, color="FFFFFF", size=12); T = Font(bold=True, size=16, color=ROSE)
+wrap = Alignment(wrap_text=True, vertical="top"); centre = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+def entete(ws, titre, cols, widths, sous=None):
+    ws["A1"] = titre; ws["A1"].font = T
+    if sous: ws["A2"] = sous; ws["A2"].font = Font(italic=True, color="777777")
+    for i, (c, w) in enumerate(zip(cols, widths), 1):
+        cell = ws.cell(row=4, column=i, value=c); cell.font = H; cell.alignment = centre
+        cell.fill = PatternFill("solid", fgColor=ROSE); cell.border = B
+        ws.column_dimensions[cell.column_letter].width = w
+    ws.row_dimensions[4].height = 32; ws.freeze_panes = "A5"
+
+def lignes(ws, rows, start=5, h=60):
+    for r, row in enumerate(rows, start):
+        for c, v in enumerate(row, 1):
+            cell = ws.cell(row=r, column=c, value=v); cell.alignment = wrap; cell.border = B
+            if r % 2 == 0: cell.fill = PatternFill("solid", fgColor=GRIS)
+        ws.row_dimensions[r].height = h
+
+wb = Workbook()
+
+# 1. Semaine type
+ws = wb.active; ws.title = "Ma semaine type"
+entete(ws, "Ma semaine type 💛", ["Jour", "Travail", "5 h – 7 h (avant le travail)", "Pause / midi", "Après le travail", "Soir (19 h 30 – 21 h)", "Stories du jour", "À poster"],
+       [12, 14, 30, 22, 34, 26, 26, 22], "Choisis tes horaires dans la colonne « Travail » (menu déroulant). Le reste est une proposition : modifie comme tu veux.")
+S = {"long": ("Répondre aux messages clientes (15 min) + stories du jour", "Gamelle prête 🥗", "Repos ! 15 min de réponses aux commentaires / DM seulement",
+              "Dîner + 10 min prospection (likes, nouvelles abonnées)"),
+     "court": ("Messages clientes + stories du jour", "Gamelle prête 🥗", "30 min prospection (inconnues) + appels découverte / coaching",
+               "Dîner + préparer les stories du lendemain"),
+     "repos": ("Sport 🏃‍♀️ + messages clientes", "—", "Tournage Reels (changer de haut) + vidéo YouTube + batch cooking",
+               "Envoyer les rushs (WeTransfer) + programmer sur Metricool")}
+jours = [("Lundi", "Repos", "repos", "Valeur + CTA"), ("Mardi", "7 h – 17 h 30", "long", "On dit souvent que… (quiz)"),
+         ("Mercredi", "7 h – 12 h", "court", "Sur moi (angle pro)"), ("Jeudi", "7 h – 17 h 30", "long", "Avis / retours"),
+         ("Vendredi", "7 h – 12 h", "court", "Valeur + CTA"), ("Samedi", "7 h – 17 h 30", "long", "Lifestyle"),
+         ("Dimanche", "Repos", "repos", "Boîte à questions")]
+lignes(ws, [[j, t, *S[k], st, "1 TOFU + 1 MOFU (+ Facebook)"] for j, t, k, st in jours], h=75)
+dv = DataValidation(type="list", formula1='"Repos,7 h – 12 h,7 h – 17 h 30"', allow_blank=True); ws.add_data_validation(dv); dv.add("B5:B11")
+for i in range(5, 12): ws.cell(row=i, column=1).font = Font(bold=True)
+ws.conditional_formatting.add("B5:B11", CellIsRule(operator="equal", formula=['"Repos"'], fill=PatternFill("solid", fgColor="DFF5E1")))
+ws.conditional_formatting.add("B5:B11", CellIsRule(operator="equal", formula=['"7 h – 17 h 30"'], fill=PatternFill("solid", fgColor=ROSE_CL)))
+r = 13
+for k, v in [("Priorité n° 1", "Les appels : 2 à 3 appels de plus par semaine (Jonathan)."), ("Chaque jour", "1 TOFU + 1 MOFU, publiés aussi sur Facebook (8 fois plus de vues)."),
+             ("Prospection", "Uniquement des inconnues : likes, commentaires, nouvelles abonnées, groupes Facebook."), ("Coucher", "21 h – 21 h 30 : on ne sacrifie pas le sommeil 😴")]:
+    ws.cell(row=r, column=1, value=k).font = Font(bold=True, color=ROSE); ws.cell(row=r, column=2, value=v); ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=8); r += 1
+
+# 2. Contenus à poster
+ws = wb.create_sheet("Contenus à poster")
+entete(ws, "Mes contenus prêts à poster 🎬", ["Date prévue", "Type", "Contenu", "Instagram", "Facebook", "TikTok", "YouTube Shorts", "Posté ✓"],
+       [14, 10, 46, 12, 12, 12, 15, 10], "Coche « ✓ » quand c'est posté (menu déroulant).")
+stock = [["", "TOFU", "Prise de poids / Perte de poids (v3)"], ["", "TOFU", "J'achète / J'achète pas (v5)"], ["03/12", "TOFU", "Les fruits partie 2"],
+         ["", "MOFU", "MOFU J2 – Motivation (vidéo jean)"], ["", "MOFU", "MOFU 1 – Reprendre après un régime (vidéo régime)"],
+         ["", "MOFU", "MOFU 7 – Perte progressive (vidéo régime)"], ["", "TOFU", "Idée gardée : v1 « malbouffe » prise / perte"],
+         ["", "BOFU", "À filmer : « Je vais réfléchir »"], ["", "BOFU", "À filmer : « Je perds 2-3 kg puis je reprends »"],
+         ["", "TOFU", "À filmer : série « Ventre ou taille fine ? » (4 Reels)"]]
+lignes(ws, [s + ["", "", "", "", ""] for s in stock] + [[""] * 8 for _ in range(15)], h=24)
+dv2 = DataValidation(type="list", formula1='"✓,—"', allow_blank=True); ws.add_data_validation(dv2); dv2.add("D5:H39")
+ws.conditional_formatting.add("H5:H39", CellIsRule(operator="equal", formula=['"✓"'], fill=PatternFill("solid", fgColor="DFF5E1")))
+
+# 3. Mes chiffres
+ws = wb.create_sheet("Mes chiffres")
+entete(ws, "Mes chiffres de la semaine 📊", ["Semaine du", "TOFU postés", "MOFU postés", "Abonnées gagnées Insta", "Abonnés gagnés Facebook",
+       "Conversations", "Appels", "Ventes", "% appels → ventes"], [14, 12, 12, 16, 16, 14, 10, 10, 16], "À remplir chaque dimanche soir (5 min).")
+semaines = ["30/11", "07/12", "14/12", "21/12", "28/12", "04/01", "11/01", "18/01"]
+lignes(ws, [[s, None, None, None, None, None, None, None, None] for s in semaines], h=22)
+for i in range(5, 5 + len(semaines)):
+    ws.cell(row=i, column=9, value=f'=IF(G{i}>0,H{i}/G{i},"")').number_format = "0%"
+t = 5 + len(semaines); ws.cell(row=t, column=1, value="TOTAL").font = Font(bold=True)
+for c in "BCDEFGH": ws[f"{c}{t}"] = f"=SUM({c}5:{c}{t-1})"; ws[f"{c}{t}"].font = Font(bold=True)
+ws[f"I{t}"] = f'=IF(G{t}>0,H{t}/G{t},"")'; ws[f"I{t}"].number_format = "0%"
+
+# 4. To-do
+ws = wb.create_sheet("To-do")
+entete(ws, "Ma to-do 📝", ["Tâche", "Priorité", "Pour quand", "Fait ✓"], [60, 12, 14, 10])
+todo = [["Activer GUIDE / DÉCLIC dans ManyChat sur chaque Reel (Insta + Facebook)", "Haute", "", ""],
+        ["Relancer Samia (paiement)", "Haute", "", ""], ["Répondre à tous les commentaires Facebook", "Haute", "Chaque jour", ""],
+        ["Demander prénoms + résultats + accord à mes 2 copines (preuves sociales)", "Moyenne", "", ""],
+        ["Filmer les 6 BOFU (objections des appels)", "Moyenne", "", ""], ["Relire le guide à 27 € (brouillon n° 2)", "Moyenne", "", ""],
+        ["Changer « 10 kg perdus » sur la bannière Facebook ?", "Basse", "", ""]]
+lignes(ws, todo + [["", "", "", ""] for _ in range(15)], h=24)
+dv3 = DataValidation(type="list", formula1='"Haute,Moyenne,Basse"', allow_blank=True); ws.add_data_validation(dv3); dv3.add("B5:B30")
+dv4 = DataValidation(type="list", formula1='"✓"', allow_blank=True); ws.add_data_validation(dv4); dv4.add("D5:D30")
+ws.conditional_formatting.add("B5:B30", CellIsRule(operator="equal", formula=['"Haute"'], fill=PatternFill("solid", fgColor=ROSE_CL)))
+ws.conditional_formatting.add("D5:D30", CellIsRule(operator="equal", formula=['"✓"'], fill=PatternFill("solid", fgColor="DFF5E1")))
+
+for w in wb.worksheets:
+    w.sheet_view.showGridLines = False; w.page_setup.orientation = "landscape"; w.page_setup.fitToWidth = 1
+wb.save(OUT); print("OK", OUT)
