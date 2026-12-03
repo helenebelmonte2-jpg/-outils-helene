@@ -60,7 +60,7 @@ ws = wb.create_sheet("Semaine du 07-12", 0)
 entete(ws, "Ma semaine du 7 au 13 décembre 💛", ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
        [16, 18, 26, 32, 34, 26, 24, 22], "Tournage de tout le lundi, programmation le mardi : le reste de la semaine, tu n'as plus qu'à poster 😉")
 sem = [
- ["Lundi 7", "Congé", "10 h 45 : ongles 💅", "Sport + messages clientes", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
+ ["Lundi 7", "Congé", "9 h 30 : essai salle de sport (Noyelles-Godault) 🏋️‍♀️ / 10 h 45 : ongles 💅", "Messages clientes, puis essai salle et ongles", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
  ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (quiz)", "Programmé ✓"],
  ["Mercredi 9", "Congé", "", "Sport + 30 min prospection", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "Programmé ✓"],
  ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "Programmé ✓"],
