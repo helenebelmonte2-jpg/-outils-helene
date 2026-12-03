@@ -58,13 +58,13 @@ ws.title = "Semaine type (modèle)"
 # 0. Semaine du 07/12 (congés)
 ws = wb.create_sheet("Semaine du 07-12", 0)
 entete(ws, "Ma semaine du 7 au 13 décembre 💛", ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
-       [16, 18, 26, 32, 34, 26, 24, 22], "Semaine de congés du lundi au vendredi : on en profite pour tourner et prendre de l'avance (sans oublier de te reposer 😉).")
+       [16, 18, 26, 32, 34, 26, 24, 22], "Tournage de tout le lundi, programmation le mardi : le reste de la semaine, tu n'as plus qu'à poster 😉")
 sem = [
- ["Lundi 7", "Congé", "10 h 45 : ongles 💅", "Sport + messages clientes", "Tournage série « Ventre ou taille fine ? » (4 Reels, changer de haut)", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
- ["Mardi 8", "11 h – 12 h travail", "", "Tournage vidéo YouTube (« Tu manges peu mais tu ne perds pas de poids ? »)", "30 min prospection + appels découverte", "Préparer les stories de demain", "On dit souvent que… (quiz)", "1 TOFU + 1 MOFU"],
- ["Mercredi 9", "Congé", "", "Sport + filmer les BOFU (objections)", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "1 TOFU + 1 MOFU"],
- ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "1 TOFU + 1 MOFU"],
- ["Vendredi 11", "Congé", "", "Tournage « Mythe ou vérité » partie 3 + « Ça ou ça ? »", "Batch cooking pour le week-end + programmer le week-end sur Metricool", "Préparer les gamelles", "Valeur + CTA", "1 TOFU + 1 MOFU"],
+ ["Lundi 7", "Congé", "10 h 45 : ongles 💅", "Sport + messages clientes", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
+ ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (quiz)", "Programmé ✓"],
+ ["Mercredi 9", "Congé", "", "Sport + 30 min prospection", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "Programmé ✓"],
+ ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "Programmé ✓"],
+ ["Vendredi 11", "Congé", "", "30 min prospection + appels découverte", "Batch cooking pour le week-end", "Préparer les gamelles", "Valeur + CTA", "Programmé ✓"],
  ["Samedi 12", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "10 min prospection, puis repos", "Lifestyle", "Programmé (Metricool)"],
  ["Dimanche 13", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "Remplir « Mes chiffres » (5 min)", "Boîte à questions", "Programmé (Metricool)"]]
 lignes(ws, sem, h=70)
