@@ -56,7 +56,9 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **MOFU option C : 140 à 290 vues** (J7 277, J5 203, MOFU 5 224, MOFU 4 204, MOFU 6 162, MOFU 3 288). Normal pour du MOFU (rôle : convertir les abonnées, pas toucher du monde), mais bilan des 4 premiers fait → **proposer un test option A ou un MOFU recadré plein écran vertical**. Juger les MOFU sur commentaires / DM, pas sur les vues.
 - Carrousel « Mon histoire » épinglé : 153 vues seulement.
 - **Non-abonnées : ≈ 91 %** (7 837 vues d'abonnées sur 91 501 ; vues des abonnées +43 %) ; 55 721 comptes touchés ; +124 abonnées gagnées (+107 net). Reels = 87 K vues (surtout non-abonnées), stories = 4,9 K (≈ 60-95 vues par story, normal). « Mythe ou vérité » : 8 likes, **8 commentaires**, 1 repartage (1er Reel qui fait commenter).
-- Bio : contient encore « jusqu'à 10 kg en moins de 90 jours » (à lui signaler : OK pour la promesse ? la règle « pas de 10 kg » visait son histoire).
+- Bio : « jusqu'à 10 kg en moins de 90 jours » → **réponse d'Hélène (03/12) : OK pour la PROMESSE (« j'aide les femmes à perdre jusqu'à 10 kg en 3 mois / 90 jours »)**, la règle « pas de 10 kg » ne vaut que pour SON histoire.
+- **« Formée en nutrition dans le cadre de mon métier de soignante » : seulement en appel, pas dans les textes publics (03/12).**
+- **Chaîne YouTube (03/12)** : nom conseillé « Hélène Belmonte | Perdre du poids sans régime » ; description écrite (promesse jusqu'à 10 kg en 90 jours, « Sur ma chaîne, je t'aide à… » validé, CTA DÉCLIC sur Instagram).
 
 ## Check Facebook du 30/11/2026 (captures d'écran, 28 jours)
 - **769 812 vues** (+184 %), 466 K spectatrices, **10 K interactions** (+507 %) : 6 454 réactions, **410 partages**, **253 commentaires et réponses**. **+3,3 K abonnés** (+749 %). 100 % des vues viennent des Reels ; **89 % de non-abonnées**. Revenus : 0 $.
