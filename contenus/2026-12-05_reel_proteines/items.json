@@ -1,0 +1,119 @@
+[
+ [
+  "Le blanc de poulet",
+  1.15,
+  3.05,
+  2.32,
+  3.22,
+  true,
+  "poulet"
+ ],
+ [
+  "Le saucisson",
+  4.4,
+  5.35,
+  4.04,
+  4.62,
+  false,
+  "saucisson"
+ ],
+ [
+  "Les œufs",
+  6.38,
+  6.95,
+  5.72,
+  6.34,
+  true,
+  "oeufs"
+ ],
+ [
+  "Les nuggets",
+  7.85,
+  8.65,
+  7.6,
+  8.2,
+  false,
+  "nuggets"
+ ],
+ [
+  "Le chorizo",
+  9.52,
+  10.52,
+  9.32,
+  9.95,
+  false,
+  "chorizo"
+ ],
+ [
+  "Le thon au naturel",
+  11.07,
+  12.56,
+  10.88,
+  11.92,
+  true,
+  "thon"
+ ],
+ [
+  "Les lardons",
+  15.08,
+  15.78,
+  12.9,
+  13.55,
+  false,
+  "lardons"
+ ],
+ [
+  "Le skyr",
+  17.48,
+  18.28,
+  14.48,
+  15.15,
+  true,
+  "skyr"
+ ],
+ [
+  "Les merguez",
+  19.43,
+  20.26,
+  16.26,
+  16.8,
+  false,
+  "merguez"
+ ],
+ [
+  "Le cabillaud",
+  21.42,
+  22.19,
+  17.96,
+  18.8,
+  true,
+  "cabillaud"
+ ],
+ [
+  "Le poisson pané",
+  24.5,
+  25.45,
+  20.02,
+  20.7,
+  false,
+  "poisson_pane"
+ ],
+ [
+  "Les crevettes",
+  26.77,
+  27.5,
+  22.12,
+  23.0,
+  true,
+  "crevettes"
+ ],
+ [
+  "Le cordon bleu",
+  28.28,
+  29.75,
+  24.02,
+  24.62,
+  false,
+  "cordon_bleu"
+ ]
+]

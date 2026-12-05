@@ -66,7 +66,7 @@ def header(im, state):
     """Modèle du 1er Reel fruits : titre rose en haut, « Accélère » (vert) / « Ralentit » (rose) au buste ;
     pendant sa réponse, le bon s'allume et grossit, l'autre s'efface."""
     d = ImageDraw.Draw(im); f = XB(58)
-    lines = ["Les fruits qui accélèrent", "ou ralentissent ta perte de poids"]
+    lines = os.environ.get("TITRE", "Les fruits qui accélèrent|ou ralentissent ta perte de poids").split("|")
     w = max(d.textlength(l, font=f) for l in lines) + 70
     d.rounded_rectangle(((W - w) / 2, 170, (W + w) / 2, 340), 30, fill=PINK + (255,))
     for k, l in enumerate(lines): d.text((W / 2, 215 + k * 78), l, font=f, fill=WHITE, anchor="mm")
