@@ -64,7 +64,7 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **763 followers** (538 le 30/11 → **+225 en 5 jours**), 559 suivis, 32 publications ; 30 jours : **152 745 vues**, **+302 followers nets** ; 2e gros pic de vues autour du 1-3/12.
 - **Top Reels** : Estomac « La banane » **32,8 K** (record), Mythe ou vérité partie 2 (« Manger après 20 h fait grossir ») **15,5 K**, Concombre 14,9 K, Fruits partie 2 (« La fraise ») **12,4 K**, 16H 3 811, Prise / Perte de poids 1 567 (1er jour). MOFU : 134 à 334 vues (normal). Carrousel « Mon histoire » : 187.
 - Confirmé : **formats « quiz / verdict » plein écran + aliment à l'image** = ce qui marche (tous les Reels montés depuis le 01/12 dépassent 12 K sauf Prise/Perte, trop récent).
-- ⚠️ Nom d'utilisateur affiché : **@helene_belmonte_** (avec un tiret bas à la fin) alors que tous les CTA et cartes de fin disent @helene_belmonte → lui demander si elle a changé.
+- ⚠️ Nom d'utilisateur affiché : **@helene_belmonte_** (avec un tiret bas à la fin) alors que tous les CTA et cartes de fin disent @helene_belmonte → **Hélène (05/12) : « non c'est toujours le même »** (elle n'a pas changé ; son vrai @ est donc **helene_belmonte_**). Dans les légendes et cartes de fin, écrire **@helene_belmonte_** (sans le tiret bas, le @ mène vers un autre compte ou nulle part).
 
 ## Check Facebook du 30/11/2026 (captures d'écran, 28 jours)
 - **769 812 vues** (+184 %), 466 K spectatrices, **10 K interactions** (+507 %) : 6 454 réactions, **410 partages**, **253 commentaires et réponses**. **+3,3 K abonnés** (+749 %). 100 % des vues viennent des Reels ; **89 % de non-abonnées**. Revenus : 0 $.
