@@ -89,8 +89,60 @@ def statement(im, text, y=1190):
     d = ImageDraw.Draw(im)
     for k, ln in enumerate(lines): d.text((W / 2, y + k * 84), ln, font=f, fill=WHITE, anchor="mm", stroke_width=2, stroke_fill=(30, 30, 30))
 
+# ---------- DA 2 (Reel d'essai, 05/12) : carte blanche en haut, boutons pilules, affirmation dans une carte, compteur ----------
+def _shadow(im, box, r, off=(0, 10), blur=14, a=110):
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle(
+        (box[0] + off[0], box[1] + off[1], box[2] + off[0], box[3] + off[1]), r, fill=(0, 0, 0, a))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+
+def header2(im, state):
+    d = ImageDraw.Draw(im)
+    f1 = XB(80); t1 = "MYTHE OU VÉRITÉ ?"; w1 = d.textlength(t1, font=f1)
+    box = ((W - w1) / 2 - 46, 140, (W + w1) / 2 + 46, 262); _shadow(im, box, 34)
+    d = ImageDraw.Draw(im); d.rounded_rectangle(box, 34, fill=WHITE + (255,))
+    d.text((W / 2, 201), t1, font=f1, fill=BLACK, anchor="mm")
+    f2 = XB(46); t2 = "spécial perte de poids"; w2 = d.textlength(t2, font=f2)
+    box2 = ((W - w2) / 2 - 28, 240, (W + w2) / 2 + 28, 310); d.rounded_rectangle(box2, 35, fill=PINK + (255,))
+    d.text((W / 2, 275), t2, font=f2, fill=WHITE, anchor="mm")
+    for lab, cx, col, st in (("✗  MYTHE", 290, RED, "M"), ("✓  VÉRITÉ", 790, (40, 170, 70), "V")):
+        on = state == st; off = state is not None and not on
+        f = XB(62 if on else 54); lab2 = lab.replace("✗  ", "").replace("✓  ", "")
+        tw = d.textlength(lab2, font=f) + 90; hh = 62 if on else 54
+        bx = (cx - tw / 2 - 20, 400 - hh, cx + tw / 2 + 20, 400 + hh)
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); _shadow(lay, bx, hh, blur=10, a=90)
+        dl = ImageDraw.Draw(lay); dl.rounded_rectangle(bx, hh, fill=col + (255,), outline=WHITE + (255,), width=6 if on else 0)
+        dl.text((cx + 35, 400), lab2, font=f, fill=WHITE, anchor="mm")
+        ix, s = bx[0] + 52, 18 if not on else 21                      # icône dessinée (la police n'a pas ✗ / ✓)
+        if st == "M":
+            dl.line([(ix - s, 400 - s), (ix + s, 400 + s)], fill=WHITE, width=9); dl.line([(ix - s, 400 + s), (ix + s, 400 - s)], fill=WHITE, width=9)
+        else:
+            dl.line([(ix - s, 400), (ix - s * 0.3, 400 + s * 0.8), (ix + s, 400 - s * 0.8)], fill=WHITE, width=9, joint="curve")
+        if off: lay.putalpha(lay.getchannel("A").point(lambda v: v * 60 // 255))
+        im.alpha_composite(lay)
+
+def statement2(im, text, num, y=1180):
+    d = ImageDraw.Draw(im); f = XB(62)
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) > 840 and cur: lines.append(cur); cur = w
+        else: cur = t
+    lines.append(cur)
+    hgt = len(lines) * 78 + 70; box = (70, y - hgt / 2, W - 70, y + hgt / 2)
+    _shadow(im, box, 36); d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, 36, fill=(255, 255, 255, 240))
+    for k, ln in enumerate(lines): d.text((W / 2, box[1] + 35 + 39 + k * 78), ln, font=f, fill=BLACK, anchor="mm")
+    if num:
+        fn = XB(40); t = num; tw = d.textlength(t, font=fn) + 44
+        d.rounded_rectangle((W / 2 - tw / 2, box[1] - 30, W / 2 + tw / 2, box[1] + 30), 30, fill=PINK + (255,))
+        d.text((W / 2, box[1]), t, font=fn, fill=WHITE, anchor="mm")
+
 def overlay(name, text, state):
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); header(im, state); statement(im, text)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if os.environ.get("DA") == "2":
+        k = int(re.sub(r"\D", "", name)); header2(im, state); statement2(im, text, f"{k}/{len(ITEMS)}")
+        p = f"{T}/{name}.png"; im.save(p); return p
+    header(im, state); statement(im, text)
     p = f"{T}/{name}.png"; im.save(p); return p
 
 # ---------- son ----------
