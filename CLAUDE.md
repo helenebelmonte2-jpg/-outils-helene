@@ -60,6 +60,12 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **« Formée en nutrition dans le cadre de mon métier de soignante » : seulement en appel, pas dans les textes publics (03/12).**
 - **Chaîne YouTube (03/12)** : nom conseillé « Hélène Belmonte | Perdre du poids sans régime » ; description écrite (promesse jusqu'à 10 kg en 90 jours, « Sur ma chaîne, je t'aide à… » validé, CTA DÉCLIC sur Instagram).
 
+## Check Instagram du 05/12/2026 (captures d'écran)
+- **763 followers** (538 le 30/11 → **+225 en 5 jours**), 559 suivis, 32 publications ; 30 jours : **152 745 vues**, **+302 followers nets** ; 2e gros pic de vues autour du 1-3/12.
+- **Top Reels** : Estomac « La banane » **32,8 K** (record), Mythe ou vérité partie 2 (« Manger après 20 h fait grossir ») **15,5 K**, Concombre 14,9 K, Fruits partie 2 (« La fraise ») **12,4 K**, 16H 3 811, Prise / Perte de poids 1 567 (1er jour). MOFU : 134 à 334 vues (normal). Carrousel « Mon histoire » : 187.
+- Confirmé : **formats « quiz / verdict » plein écran + aliment à l'image** = ce qui marche (tous les Reels montés depuis le 01/12 dépassent 12 K sauf Prise/Perte, trop récent).
+- ⚠️ Nom d'utilisateur affiché : **@helene_belmonte_** (avec un tiret bas à la fin) alors que tous les CTA et cartes de fin disent @helene_belmonte → lui demander si elle a changé.
+
 ## Check Facebook du 30/11/2026 (captures d'écran, 28 jours)
 - **769 812 vues** (+184 %), 466 K spectatrices, **10 K interactions** (+507 %) : 6 454 réactions, **410 partages**, **253 commentaires et réponses**. **+3,3 K abonnés** (+749 %). 100 % des vues viennent des Reels ; **89 % de non-abonnées**. Revenus : 0 $.
 - Vues de 3 s : 368 945 (≈ 48 % des vues) → la moitié décroche avant 3 s : soigner le hook visuel dès la 1re image. Vues de 1 min : 2 787.
