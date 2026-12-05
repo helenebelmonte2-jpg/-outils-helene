@@ -58,7 +58,7 @@ def footer(d, i, n, light=False):
     for k in range(n):
         c = (WHITE if k == i else (240, 160, 195)) if light else (PINK if k == i else SOFT)
         d.ellipse((x, H - 250, x + 14, H - 236), fill=c); x += 28
-    d.text((W / 2, H - 300), "@helene_belmonte", font=MD(32), fill=WHITE if light else PINK, anchor="mm")
+    d.text((W / 2, H - 300), "@helene_belmonte_", font=MD(32), fill=WHITE if light else PINK, anchor="mm")
 
 MYTHS = [
     ("Pour maigrir, il faut manger moins.",

@@ -3,7 +3,7 @@ deux cartes en haut (« PRISE DE POIDS » blanc/rose, « PERTE DE POIDS » rose/
 les aliments en autocollants (contour blanc) à gauche (prise) et à droite (perte), qui DESCENDENT AVEC SES MAINS :
 la position de ses mains est suivie image par image grâce à ses ongles rouges (HANDS = json [t, y_gauche, y_droite]).
 Fin : carte de profil + « Abonne-toi ».
-Usage : CONFIG=config.json HANDS=hands.json ALIM=dossier PROFIL=carte.png ABO="à @helene_belmonte" \
+Usage : CONFIG=config.json HANDS=hands.json ALIM=dossier PROFIL=carte.png ABO="à @helene_belmonte_" \
         python3 montage_prise_perte.py VIDEO.mov SORTIE.mp4"""
 import sys, os, json, subprocess, tempfile
 import numpy as np
@@ -38,7 +38,7 @@ def pill(text):
 
 def fin_card():
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    for k, ln in enumerate(("Abonne-toi", os.environ.get("ABO", "à @helene_belmonte"))):
+    for k, ln in enumerate(("Abonne-toi", os.environ.get("ABO", "à @helene_belmonte_"))):
         d.text((W / 2, 1160 + k * 88), ln, font=XB(74 if k == 0 else 62), fill=WHITE, anchor="mm", stroke_width=8, stroke_fill=(10, 10, 10))
     pf = os.environ.get("PROFIL")
     if pf:

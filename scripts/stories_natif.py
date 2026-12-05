@@ -50,5 +50,5 @@ for i, st in enumerate(STORIES, 1):
             d.text((x, y), ln, font=f, fill=fg)
             y += taille * 1.32
         y += 70
-    d.text((W / 2, H - 260), "@helene_belmonte", font=ImageFont.truetype(FONT["b"], 30), fill=WHITE, anchor="mm")
+    d.text((W / 2, H - 260), "@helene_belmonte_", font=ImageFont.truetype(FONT["b"], 30), fill=WHITE, anchor="mm")
     im.save(os.path.join(OUT, f"story_{i:02d}.png"))

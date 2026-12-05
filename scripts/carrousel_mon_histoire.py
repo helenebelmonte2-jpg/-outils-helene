@@ -57,7 +57,7 @@ def base(i, n, bg=CREAM):
         c = PINK if k == i else (SOFT if bg == CREAM else (255, 255, 255, 120))
         if bg != CREAM: c = WHITE if k == i else (240, 160, 195)
         d.ellipse((x, H - 70, x + 12, H - 58), fill=c); x += 26
-    d.text((W / 2, H - 120), "@helene_belmonte", font=RG(28), fill=(PINK if bg == CREAM else WHITE), anchor="mm")
+    d.text((W / 2, H - 120), "@helene_belmonte_", font=RG(28), fill=(PINK if bg == CREAM else WHITE), anchor="mm")
     return im, d
 
 slides = [
@@ -123,7 +123,7 @@ for i, (kind, a, b) in enumerate(slides):
         tot = n * 22; xx = ((W - PW) - tot) / 2
         for k in range(n):
             d.ellipse((xx, H - 70, xx + 10, H - 60), fill=PINK if k == i else SOFT); xx += 22
-        d.text(((W - PW) / 2, H - 115), "@helene_belmonte", font=RG(26), fill=PINK, anchor="mm")
+        d.text(((W - PW) / 2, H - 115), "@helene_belmonte_", font=RG(26), fill=PINK, anchor="mm")
         if a: d.text((60, 200), a, font=XB(52), fill=PINK)
         draw_rich(d, b, XB(54 if not a else 46), 330, maxw=W - PW - 120, lh=1.25, x0=60)
     elif kind == "cta":

@@ -43,7 +43,7 @@ def gradient(c1, c2):
     return im
 
 def handle(d, light=True):
-    d.text((W / 2, H - 260), "@helene_belmonte", font=BD(30), fill=WHITE if light else PINK, anchor="mm")
+    d.text((W / 2, H - 260), "@helene_belmonte_", font=BD(30), fill=WHITE if light else PINK, anchor="mm")
 
 MYTHS = [
     ("Pour maigrir, il faut manger moins",
