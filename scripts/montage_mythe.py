@@ -16,6 +16,8 @@ F = "/usr/share/fonts/opentype/inter/"
 XB = lambda s: ImageFont.truetype(F + "Inter-ExtraBold.otf", s)
 BD = lambda s: ImageFont.truetype(F + "Inter-Bold.otf", s)
 T = tempfile.mkdtemp()
+VFX = os.environ.get("VFX", "")   # ex. DA 3 : "hflip,scale=iw*1.12:-2,crop=1080:1920,eq=saturation=1.12:contrast=1.05,colorbalance=rs=.05:bs=-.05"
+_VFX = ("," + VFX) if VFX else ""
 
 # (affirmation, voix off début/fin, réponse début/fin dans la vidéo, True = vérité)
 ITEMS = [
@@ -137,8 +139,55 @@ def statement2(im, text, num, y=1180):
         d.rounded_rectangle((W / 2 - tw / 2, box[1] - 30, W / 2 + tw / 2, box[1] + 30), 30, fill=PINK + (255,))
         d.text((W / 2, box[1]), t, font=fn, fill=WHITE, anchor="mm")
 
+
+# ---------- DA 3 (Reel d'essai v2, 05/12) : barre de progression, question dans une carte sombre en haut,
+# tampon « MYTHE » / « VÉRITÉ » incliné au buste, police Poppins + Lora italique, vidéo miroir zoomée et réchauffée ----------
+PF = lambda s: ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modeles", "fonts", "poppins-latin-600-normal.woff"), s)
+LF = lambda s: ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modeles", "fonts", "lora-latin-600-italic.woff"), s)
+YEL = (255, 214, 92)
+def _wrap(d, text, f, maxw):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) > maxw and cur: lines.append(cur); cur = w
+        else: cur = t
+    return lines + [cur]
+def overlay3(im, text, state, k, n):
+    d = ImageDraw.Draw(im)
+    seg = (W - 120 - (n - 1) * 10) / n                                  # barre de progression façon story
+    for j in range(n):
+        x0 = 60 + j * (seg + 10)
+        d.rounded_rectangle((x0, 96, x0 + seg, 108), 6, fill=(255, 255, 255, 255) if j < k else (255, 255, 255, 90))
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    t = "TESTE-TOI  ·  SPÉCIAL PERTE DE POIDS"; f = PF(38)
+    dl.text((W / 2 + 2, 172), t, font=f, fill=(0, 0, 0, 150), anchor="mm"); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(4)))
+    d = ImageDraw.Draw(im); d.text((W / 2, 170), t, font=f, fill=WHITE, anchor="mm")
+    f = PF(58); lines = _wrap(d, text, f, 860); lh = 76
+    top = 230; box = (60, top, W - 60, top + 110 + len(lines) * lh)
+    _shadow(im, box, 28, blur=18, a=120); d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, 28, fill=(20, 20, 24, 215))
+    d.text((W / 2, top + 52), "Question n° %d" % k, font=LF(42), fill=YEL, anchor="mm")
+    for j, ln in enumerate(lines): d.text((W / 2, top + 110 + j * lh + lh / 2 - 6), ln, font=f, fill=WHITE, anchor="mm")
+    if state is None:                                                   # pendant la question : petite pastille en bas
+        f = PF(44); t = "Mythe ou vérité ? Réponds vite !"; tw = d.textlength(t, font=f)
+        b = ((W - tw) / 2 - 34, 1560, (W + tw) / 2 + 34, 1650); _shadow(im, b, 45, blur=10, a=90)
+        d = ImageDraw.Draw(im); d.rounded_rectangle(b, 45, fill=(255, 255, 255, 235)); d.text((W / 2, 1605), t, font=f, fill=BLACK, anchor="mm")
+        return
+    col = (36, 160, 72) if state == "V" else (214, 38, 50); lab = "VÉRITÉ" if state == "V" else "MYTHE"
+    st = Image.new("RGBA", (820, 300), (0, 0, 0, 0)); ds = ImageDraw.Draw(st)        # tampon incliné
+    ds.rounded_rectangle((20, 20, 800, 280), 40, fill=(255, 255, 255, 230), outline=col + (255,), width=16)
+    ds.rounded_rectangle((44, 44, 776, 256), 28, outline=col + (255,), width=5)
+    ds.text((410, 152), lab, font=PF(150), fill=col + (255,), anchor="mm")
+    st = st.rotate(8 if state == "V" else -8, resample=Image.BICUBIC, expand=True)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 110), (0, 0) + st.size, st.getchannel("A"))
+    x, y = (W - st.size[0]) // 2, 1450 - st.size[1] // 2
+    sh = sh.transform(im.size, Image.AFFINE, (1, 0, -x - 8, 0, 1, -y - 14)).filter(ImageFilter.GaussianBlur(12))
+    im.alpha_composite(sh); im.alpha_composite(st, (x, y))
+
 def overlay(name, text, state):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if os.environ.get("DA") == "3":
+        overlay3(im, text, state, int(re.sub(r"\D", "", name)), len(ITEMS)); p = f"{T}/{name}.png"; im.save(p); return p
     if os.environ.get("DA") == "2":
         k = int(re.sub(r"\D", "", name)); header2(im, state); statement2(im, text, f"{k}/{len(ITEMS)}")
         p = f"{T}/{name}.png"; im.save(p); return p
@@ -245,11 +294,11 @@ def _old_pick_listen(dur):
 def clip(i, vt0, dur, png, audio):
     out = f"{T}/c{i:02d}.mp4"; dur = round(dur * FFPS) / FFPS
     runs, lead = frame_plan(vt0, dur); f0 = round(vt0 * FFPS)
-    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
+    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}{_VFX},setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
     parts = []
     if BOOM.get(round(vt0, 3)) and audio[0] != "base":
         kk = BOOM[round(vt0, 3)]; nf = round(dur * FFPS); h = nf // kk + 1
-        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
+        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}{_VFX},setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
         parts = [f"[s{j}]{'reverse' if j % 2 else 'null'},setpts=PTS-STARTPTS[r{j}]" for j in range(kk)]; runs = [[f0, f0 + h - 1, 0]]; lead = 0
         vf = g + ";" + ";".join(parts) + ";" + "".join(f"[r{j}]" for j in range(kk)) + f"concat=n={kk}:v=1:a=0,trim=end_frame={nf}[v];[v][1:v]overlay=0:0[vo]"
     for j, (x, y, hold) in enumerate(runs):
