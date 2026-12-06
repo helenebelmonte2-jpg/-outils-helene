@@ -60,34 +60,36 @@ ws = wb.create_sheet("Semaine du 07-12", 0)
 entete(ws, "Ma semaine du 7 au 13 décembre 💛", ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
        [16, 18, 26, 32, 34, 26, 24, 22], "Tournage de tout le lundi, programmation le mardi : le reste de la semaine, tu n'as plus qu'à poster 😉")
 sem = [
- ["Lundi 7", "Congé", "9 h 30 : essai salle de sport (Noyelles-Godault) 🏋️‍♀️ / 10 h 45 : ongles 💅", "Messages clientes, puis essai salle et ongles", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA", "1 TOFU + 1 MOFU"],
- ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (quiz)", "Programmé ✓"],
- ["Mercredi 9", "Congé", "", "Sport + 30 min prospection", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "Programmé ✓"],
- ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "Programmé ✓"],
- ["Vendredi 11", "Congé", "", "30 min prospection + appels découverte", "Batch cooking pour le week-end", "Préparer les gamelles", "Valeur + CTA", "Programmé ✓"],
- ["Samedi 12", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "10 min prospection, puis repos", "Lifestyle", "Programmé (Metricool)"],
- ["Dimanche 13", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "Remplir « Mes chiffres » (5 min)", "Boîte à questions", "Programmé (Metricool)"]]
-lignes(ws, sem, h=70)
+ ["Lundi 7", "Congé", "9 h 30 : essai salle de sport (Noyelles-Godault) 🏋️‍♀️ / 10 h 45 : ongles 💅", "Messages clientes, puis essai salle et ongles", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA (« ton corps stocke » + quiz)", "TOFU : Protéines ✅ prêt\nMOFU : MOFU 2 « corps qui stocke » ✅ prêt"],
+ ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (« il faut supprimer le pain et les féculents »)", "TOFU : Reel d'essai Mythe ou vérité v2 ✅ prêt\nMOFU : J2 Motivation ✅ prêt (dernier MOFU en stock)"],
+ ["Mercredi 9", "Congé", "", "Sport + 30 min prospection", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "TOFU : Ventre ou taille fine n° 1 (tournage lundi)\nMOFU : vidéo « Tu manges peu » (tournage lundi)"],
+ ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "TOFU : Ventre ou taille fine n° 2\nMOFU : « Tu manges peu »"],
+ ["Vendredi 11", "Congé", "", "30 min prospection + appels découverte", "Batch cooking pour le week-end", "Préparer les gamelles", "Valeur + CTA", "TOFU : Mythe ou vérité partie 3\nMOFU : « Tu manges peu »"],
+ ["Samedi 12", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "10 min prospection, puis repos", "Lifestyle", "TOFU : Ventre ou taille fine n° 3\nMOFU : « Tu manges peu » (Metricool)"],
+ ["Dimanche 13", "7 h – 12 h / 14 h – 17 h 30", "", "Messages clientes (15 min)", "Pause midi : répondre aux commentaires", "Remplir « Mes chiffres » (5 min)", "Boîte à questions", "TOFU : « Ça ou ça ? »\nMOFU : « Tu manges peu » (Metricool)"]]
+lignes(ws, sem, h=80)
 for i in range(5, 12):
     ws.cell(row=i, column=1).font = Font(bold=True)
     t = ws.cell(row=i, column=2).value
     col = "DFF5E1" if t == "Congé" else (ROSE_CL if "17 h 30" in t else "FFF4D6")
     ws.cell(row=i, column=2).fill = PatternFill("solid", fgColor=col)
     if ws.cell(row=i, column=3).value: ws.cell(row=i, column=3).font = Font(bold=True, color=ROSE)
-ws.cell(row=13, column=1, value="Avant ça").font = Font(bold=True, color=ROSE)
-ws.cell(row=13, column=2, value="Vendredi 4 décembre, 18 h : call avec Jonathan 📞 (préparer tes questions)")
+ws.cell(row=13, column=1, value="⚠️ Important").font = Font(bold=True, color=ROSE)
+ws.cell(row=13, column=2, value="Après mardi, il n'y a plus de vidéo prête : le tournage de lundi après-midi est indispensable (envoie-moi les rushs, je monte tout).")
 ws.merge_cells("B13:H13")
 
 # 2. Contenus à poster
 ws = wb.create_sheet("Contenus à poster")
 entete(ws, "Mes contenus prêts à poster 🎬", ["Date prévue", "Type", "Contenu", "Instagram", "Facebook", "TikTok", "YouTube Shorts", "Posté ✓"],
        [14, 10, 46, 12, 12, 12, 15, 10], "Coche « ✓ » quand c'est posté (menu déroulant).")
-stock = [["", "TOFU", "Prise de poids / Perte de poids (v3)"], ["", "TOFU", "J'achète / J'achète pas (v5)"], ["03/12", "TOFU", "Les fruits partie 2"],
-         ["", "MOFU", "MOFU J2 – Motivation (vidéo jean)"], ["", "MOFU", "MOFU 1 – Reprendre après un régime (vidéo régime)"],
-         ["", "MOFU", "MOFU 7 – Perte progressive (vidéo régime)"], ["", "TOFU", "Idée gardée : v1 « malbouffe » prise / perte"],
-         ["", "BOFU", "À filmer : « Je vais réfléchir »"], ["", "BOFU", "À filmer : « Je perds 2-3 kg puis je reprends »"],
-         ["", "TOFU", "À filmer : série « Ventre ou taille fine ? » (4 Reels)"]]
-lignes(ws, [s + ["", "", "", "", ""] for s in stock] + [[""] * 8 for _ in range(15)], h=24)
+stock = [["Ven 04/12", "TOFU", "Prise de poids / Perte de poids (v3)", "✓"], ["Sam 05/12", "TOFU", "J'achète / J'achète pas (v5)", "✓"],
+         ["Sam 05/12", "MOFU", "MOFU 8 – Se faire accompagner", "✓"], ["Dim 06/12", "TOFU", "Prise / Perte version « malbouffe » (mot-clé GUIDE)", ""],
+         ["Lun 07/12", "TOFU", "Les protéines qui accélèrent / ralentissent", ""], ["Lun 07/12", "MOFU", "MOFU 2 – Ton corps stocke (vidéo régime)", ""],
+         ["Mar 08/12", "TOFU", "Reel d'essai Mythe ou vérité v2 (nouvelle DA)", ""], ["Mar 08/12", "MOFU", "MOFU J2 – Motivation (vidéo jean)", ""],
+         ["", "TOFU", "À filmer : série « Ventre ou taille fine ? » (4 Reels)", ""], ["", "TOFU", "À filmer : Mythe ou vérité partie 3", ""],
+         ["", "TOFU", "À filmer : « Ça ou ça ? Lequel cale le mieux ? »", ""], ["", "MOFU", "À filmer : vidéo YouTube « Tu manges peu » (→ 6 MOFU)", ""],
+         ["", "BOFU", "À filmer : les 6 BOFU (objections)", ""]]
+lignes(ws, [s[:3] + ["", "", "", "", s[3]] for s in stock] + [[""] * 8 for _ in range(15)], h=24)
 dv2 = DataValidation(type="list", formula1='"✓,—"', allow_blank=True); ws.add_data_validation(dv2); dv2.add("D5:H39")
 ws.conditional_formatting.add("H5:H39", CellIsRule(operator="equal", formula=['"✓"'], fill=PatternFill("solid", fgColor="DFF5E1")))
 
@@ -106,7 +108,8 @@ ws[f"I{t}"] = f'=IF(G{t}>0,H{t}/G{t},"")'; ws[f"I{t}"].number_format = "0%"
 # 4. To-do
 ws = wb.create_sheet("To-do")
 entete(ws, "Ma to-do 📝", ["Tâche", "Priorité", "Pour quand", "Fait ✓"], [60, 12, 14, 10])
-todo = [["Call avec Jonathan (préparer mes questions : budget avant le prix, MOFU…)", "Haute", "Ven 04/12 – 18 h", ""],
+todo = [["Call avec Jonathan (budget avant le prix, MOFU…)", "Haute", "Ven 04/12 – 18 h", ""],
+        ["Tournage : Ventre ou taille fine ×4, Mythe 3, Ça ou ça, YouTube « Tu manges peu », BOFU", "Haute", "Lun 07/12 après-midi", ""],
         ["Activer GUIDE / DÉCLIC dans ManyChat sur chaque Reel (Insta + Facebook)", "Haute", "", ""],
         ["Relancer Samia (paiement)", "Haute", "", ""], ["Répondre à tous les commentaires Facebook", "Haute", "Chaque jour", ""],
         ["Demander prénoms + résultats + accord à mes 2 copines (preuves sociales)", "Moyenne", "", ""],
