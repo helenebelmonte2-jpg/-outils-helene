@@ -60,8 +60,8 @@ ws = wb.create_sheet("Semaine du 07-12", 0)
 entete(ws, "Ma semaine du 7 au 13 décembre 💛", ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
        [16, 18, 26, 32, 34, 26, 24, 22], "Tournage de tout le lundi, programmation le mardi : le reste de la semaine, tu n'as plus qu'à poster 😉")
 sem = [
- ["Lundi 7", "Congé", "9 h 30 : essai salle de sport (Noyelles-Godault) 🏋️‍♀️ / 10 h 45 : ongles 💅", "Messages clientes, puis essai salle et ongles", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA (« ton corps stocke » + quiz)", "TOFU : Protéines ✅ prêt\nMOFU : J2 Motivation ✅ prêt (dernier MOFU en stock)"],
- ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (« il faut supprimer le pain et les féculents »)", "TOFU : Reel d'essai Mythe ou vérité v2 ✅ prêt\nMOFU : 1er MOFU « Tu manges peu » (si filmé lundi)"],
+ ["Lundi 7", "Congé", "9 h 30 : essai salle de sport (Noyelles-Godault) 🏋️‍♀️ / 10 h 45 : ongles 💅", "Messages clientes, puis essai salle et ongles", "🎬 TOURNAGE DE TOUTE LA SEMAINE : 4 Reels « Ventre ou taille fine ? », Mythe ou vérité 3, « Ça ou ça ? », vidéo YouTube, BOFU", "Envoyer les rushs (WeTransfer)", "Valeur + CTA (« ton corps stocke » + quiz)", "TOFU : Reel d'essai Mythe ou vérité v2 ✅ posté\nMOFU : J2 Motivation ✅ prêt (dernier MOFU en stock)"],
+ ["Mardi 8", "11 h – 12 h travail", "", "Messages clientes + stories", "Programmer toute la semaine sur Metricool (dès que les montages sont prêts) + 30 min prospection", "Préparer les stories de demain", "On dit souvent que… (« il faut supprimer le pain et les féculents »)", "TOFU : Prise / Perte « malbouffe » ✅ prêt (dernier TOFU en stock)\nMOFU : 1er MOFU « Tu manges peu » (si filmé lundi)"],
  ["Mercredi 9", "Congé", "", "Sport + 30 min prospection", "Guide à 27 € : relecture + recette de la quiche", "Repos", "Sur moi (angle pro)", "TOFU : Ventre ou taille fine n° 1 (tournage lundi)\nMOFU : vidéo « Tu manges peu » (tournage lundi)"],
  ["Jeudi 10", "Congé", "Midi : resto avec Bahiga 🍽️ / 16 h : conciliation voisins", "30 min prospection + appels découverte", "16 h : conciliation (rien d'autre de prévu)", "Repos", "Avis / retours", "TOFU : Ventre ou taille fine n° 2\nMOFU : « Tu manges peu »"],
  ["Vendredi 11", "Congé", "", "30 min prospection + appels découverte", "Batch cooking pour le week-end", "Préparer les gamelles", "Valeur + CTA", "TOFU : Mythe ou vérité partie 3\nMOFU : « Tu manges peu »"],
@@ -83,9 +83,9 @@ ws = wb.create_sheet("Contenus à poster")
 entete(ws, "Mes contenus prêts à poster 🎬", ["Date prévue", "Type", "Contenu", "Instagram", "Facebook", "TikTok", "YouTube Shorts", "Posté ✓"],
        [14, 10, 46, 12, 12, 12, 15, 10], "Coche « ✓ » quand c'est posté (menu déroulant).")
 stock = [["Ven 04/12", "TOFU", "Prise de poids / Perte de poids (v3)", "✓"], ["Sam 05/12", "TOFU", "J'achète / J'achète pas (v5)", "✓"],
-         ["Sam 05/12", "MOFU", "MOFU 8 – Se faire accompagner", "✓"], ["Dim 06/12", "TOFU", "Prise / Perte version « malbouffe » (mot-clé GUIDE)", ""],
-         ["Lun 07/12", "TOFU", "Les protéines qui accélèrent / ralentissent", ""], ["Dim 06/12", "MOFU", "MOFU 2 – Ton corps stocke (vidéo régime)", ""],
-         ["Mar 08/12", "TOFU", "Reel d'essai Mythe ou vérité v2 (nouvelle DA)", ""], ["Lun 07/12", "MOFU", "MOFU J2 – Motivation (vidéo jean)", ""],
+         ["Sam 05/12", "MOFU", "MOFU 8 – Se faire accompagner", "✓"], ["Mar 08/12", "TOFU", "Prise / Perte version « malbouffe » (mot-clé GUIDE)", ""],
+         ["Dim 06/12", "TOFU", "Les protéines qui accélèrent / ralentissent", "✓"], ["Dim 06/12", "MOFU", "MOFU 2 – Ton corps stocke (vidéo régime)", ""],
+         ["Lun 07/12", "TOFU", "Reel d'essai Mythe ou vérité v2 (nouvelle DA)", "✓"], ["Lun 07/12", "MOFU", "MOFU J2 – Motivation (vidéo jean)", ""],
          ["", "TOFU", "À filmer : série « Ventre ou taille fine ? » (4 Reels)", ""], ["", "TOFU", "À filmer : Mythe ou vérité partie 3", ""],
          ["", "TOFU", "À filmer : « Ça ou ça ? Lequel cale le mieux ? »", ""], ["", "MOFU", "À filmer : vidéo YouTube « Tu manges peu » (→ 6 MOFU)", ""],
          ["", "BOFU", "À filmer : les 6 BOFU (objections)", ""]]
