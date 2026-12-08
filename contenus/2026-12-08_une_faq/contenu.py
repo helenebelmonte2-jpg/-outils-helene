@@ -1,0 +1,16 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("Tes questions fréquentes", 58, "white"),
+                          ("« Ça marche avec des horaires décalés ou de nuit ? »", 58, "dark"),
+                          ("Oui ! Je suis soignante, ma méthode s'adapte à TES horaires.", 52, "white")]},
+ {"bg": "dark", "blocs": [("« Je dois faire beaucoup de sport ? »", 62, "white"),
+                          ("Non. La marche suffit pour perdre du poids. On trouve une activité qui te plaît.", 52, "pink")]},
+ {"bg": "dark", "blocs": [("« Je vais devoir tout peser et me priver ? »", 60, "white"),
+                          ("Non. Aucun aliment interdit. On ajuste les quantités, tu gardes ce que tu aimes.", 52, "pink")]},
+ {"bg": "pink", "blocs": [("« Ménopause, thyroïde… ça marche aussi ? »", 60, "white"),
+                          ("Oui, on adapte tout à ton corps d'aujourd'hui, avec l'accord de ton médecin.", 52, "dark")]},
+ {"bg": "dark", "blocs": [("« Ça dure combien de temps ? Et ça coûte combien ? »", 58, "white"),
+                          ("3 mois d'accompagnement. Le prix, on en parle pendant l'appel découverte gratuit.", 52, "pink")]},
+ {"bg": "pink", "blocs": [("Une autre question ?", 66, "white"),
+                          ("Écris-moi DÉCLIC en message", 62, "dark"),
+                          ("Je te réponds personnellement", 46, "white")]},
+]
