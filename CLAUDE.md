@@ -124,6 +124,16 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - Les MOFU finis vont dans un dossier Drive « MOFU » (et les TOFU dans « TOFU »).
 - **Adaptation Hélène (24/11)** : on garde exactement la structure de Jonathan, mais **hooks dans SA niche** (perte de poids, femmes débordées, sans privation) et **touche de rose** (#E8508F). Deux maquettes proposées : A = mots-clés du hook + mot du sous-titre en rose ; B = hook dans un bandeau rose arrondi (`modeles/maquette_mofu_A.png` / `_B.png`, script `scripts/maquette_mofu.py`). Option C (mélange : hook blanc avec mots-clés dans un petit bandeau rose, mots importants des sous-titres en rose, `modeles/maquette_mofu_C.png`) proposée le 24/11. **Choix d'Hélène (24/11) : option C** pour tous ses MOFU. Faire un bilan des stats après les 4 premiers ; si moins bien, tester l'option A.
 
+## Mes 6 angles de communication (validés par Hélène le 08/12, à réajuster avec le temps)
+Tirés de ses 3 appels Fathom, des commentaires / messages Facebook et des sondages. Tout le contenu (MOFU, stories, BOFU) doit rentrer dans un angle.
+1. **« Je veux perdre du poids… sans me priver »** (angle principal, demandé par Hélène)
+2. « Je n'ai pas le temps de manger la journée, et le soir je dévore tout »
+3. « Je craque sur le sucré, surtout quand ça ne va pas » (presque vide → priorité)
+4. « J'ai tout essayé : je perds, puis je reprends tout »
+5. « Mon corps a changé, ce qui marchait avant ne marche plus » (40 ans et plus, hormones ; vide → priorité ; sans promesse médicale)
+6. « Avec ma vie de dingue, je n'ai pas le temps de m'occuper de moi »
+Fiche complète (ses mots, solution, hooks MOFU problème / solution, TOFU, BOFU, stories en 5 étapes, déjà fait) : `business/mes_6_angles.html` + `Mes_6_angles.pdf`.
+
 ## Stratégie stories (sa stratégie, à suivre chaque semaine)
 | Jour | Thème |
 |---|---|
