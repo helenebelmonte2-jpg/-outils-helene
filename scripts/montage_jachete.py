@@ -18,6 +18,9 @@ F = "/usr/share/fonts/opentype/inter/"
 XB = lambda s: ImageFont.truetype(F + "Inter-ExtraBold.otf", s)
 BD = lambda s: ImageFont.truetype(F + "Inter-Bold.otf", s)
 T = tempfile.mkdtemp()
+VFX = os.environ.get("VFX", "")   # Reel d'essai (09/12) : "hflip,scale=iw*1.1:-2,crop=1080:1920,eq=..." (miroir zoomé)
+_VFX = ("," + VFX) if VFX else ""
+MIRROR = "hflip" in VFX           # en miroir, ses gestes changent de côté → boutons inversés
 
 # (nom, durée, voix off début/fin, réponse début/fin, image estomac)
 ITEMS = [tuple(x) for x in json.load(open(os.environ["ITEMS"]))]
@@ -76,8 +79,74 @@ def profil_card(im, cy):
     im.paste(pc, (x, y), m)
     ImageDraw.Draw(im).rounded_rectangle((x, y, x + w, y + h), 40, outline=PINK, width=6)
 
+# ---------- DA 2 (Reel d'essai, 09/12) : barre de progression, ticket blanc « Dans mon caddie ? », boutons ✓/✗ sombres
+# (le bon devient vert/rouge), étiquette produit (photo ronde + nom), sous-titres jaunes, police Poppins + Lora ----------
+_FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modeles", "fonts")
+PF = lambda s: ImageFont.truetype(os.path.join(_FD, "poppins-latin-600-normal.woff"), s)
+LF = lambda s: ImageFont.truetype(os.path.join(_FD, "lora-latin-600-italic.woff"), s)
+YEL = (255, 214, 92); DGREEN = (36, 160, 72); DRED = (214, 38, 50)
+def _shadow(im, box, r, off=(0, 10), blur=14, a=110):
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((box[0] + off[0], box[1] + off[1], box[2] + off[0], box[3] + off[1]), r, fill=(0, 0, 0, a))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(blur)))
+def _icon(d, cx, cy, s, ok, col):
+    if ok: d.line([(cx - s, cy), (cx - s * .3, cy + s * .7), (cx + s, cy - s * .7)], fill=col, width=int(s * .38), joint="curve")
+    else:
+        d.line([(cx - s * .75, cy - s * .75), (cx + s * .75, cy + s * .75)], fill=col, width=int(s * .38))
+        d.line([(cx - s * .75, cy + s * .75), (cx + s * .75, cy - s * .75)], fill=col, width=int(s * .38))
+def overlay2(im, nom, verdict, img, sub, k, n):
+    d = ImageDraw.Draw(im)
+    seg = (W - 120 - (n - 1) * 10) / n
+    for j in range(n):
+        x0 = 60 + j * (seg + 10)
+        d.rounded_rectangle((x0, 96, x0 + seg, 108), 6, fill=(255, 255, 255, 255) if j < k else (255, 255, 255, 90))
+    box = (110, 150, W - 110, 345); _shadow(im, box, 30, blur=16, a=100); d = ImageDraw.Draw(im)
+    d.rounded_rectangle(box, 30, fill=(255, 255, 255, 245))
+    d.text((W / 2, 215), "Dans mon caddie ?", font=PF(74), fill=BLACK, anchor="mm")
+    t = "spécial perte de poids"; f = LF(44); tw = d.textlength(t, font=f)
+    d.rounded_rectangle(((W - tw) / 2 - 30, 262, (W + tw) / 2 + 30, 325), 31, fill=PINK + (255,))
+    d.text((W / 2, 291), t, font=f, fill=WHITE, anchor="mm")
+    # boutons : côtés suivant ses gestes (en miroir, ils s'inversent)
+    left_ok = MIRROR
+    for ok, (x0, x1) in ((left_ok, (60, 520)), (not left_ok, (560, 1020))):
+        lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        chosen = verdict is not None and verdict == ok; off = verdict is not None and not chosen
+        g = 16 if chosen else 0; y0, y1 = 1050 - g, 1170 + g
+        fill = (DGREEN if ok else DRED) + (255,) if chosen else (20, 20, 24, 200)
+        dl.rounded_rectangle((x0 - g, y0, x1 + g, y1), 60, fill=fill, outline=(255, 255, 255, 255) if chosen else (255, 255, 255, 120), width=6 if chosen else 3)
+        lab = "J'achète" if ok else "J'achète pas"; f = PF(64 if chosen else 56)
+        tw = dl.textlength(lab, font=f); cx = (x0 + x1) / 2 + 30
+        dl.text((cx, (y0 + y1) / 2 + 2), lab, font=f, fill=WHITE, anchor="mm")
+        _icon(dl, cx - tw / 2 - 48, (y0 + y1) / 2, 22 if chosen else 19, ok, (255, 255, 255))
+        if off: lay.putalpha(lay.getchannel("A").point(lambda v: v * 80 // 255))
+        im.alpha_composite(lay)
+    # étiquette produit : photo ronde + nom
+    nm = nom.replace("\n", " "); f = PF(68 if len(nm) <= 14 else 56); d = ImageDraw.Draw(im)
+    tw = d.textlength(nm, font=f); w = tw + 250; x0 = (W - w) / 2; y0, y1 = 1235, 1405
+    _shadow(im, (x0, y0, x0 + w, y1), 85, blur=14, a=110); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((x0, y0, x0 + w, y1), 85, fill=(255, 255, 255, 245))
+    d.ellipse((x0 + 14, y0 + 14, x0 + 156, y0 + 156), fill=(245, 236, 228, 255))
+    if img:
+        e = Image.open(f"{EST}/{img}.png").convert("RGBA"); e.thumbnail((118, 118), Image.LANCZOS)
+        im.alpha_composite(e, (int(x0 + 85 - e.width / 2), int(y0 + 85 - e.height / 2)))
+    d.text((x0 + 190, (y0 + y1) / 2), nm, font=f, fill=BLACK, anchor="lm")
+    c = "%d/%d" % (k, n); fc = PF(38); cw = d.textlength(c, font=fc)
+    d.rounded_rectangle((x0 + w - cw - 60, y0 - 30, x0 + w - 10, y0 + 30), 30, fill=YEL + (255,))
+    d.text((x0 + w - 35 - cw / 2, y0), c, font=fc, fill=BLACK, anchor="mm")
+    if sub:
+        f = PF(56); lines = []; cur = ""
+        for w_ in sub.split():
+            t = (cur + " " + w_).strip()
+            if d.textlength(t, font=f) > 900 and cur: lines.append(cur); cur = w_
+            else: cur = t
+        lines.append(cur)
+        for j, ln in enumerate(lines): d.text((W / 2, 1500 + j * 74), ln, font=f, fill=YEL, anchor="mm", stroke_width=7, stroke_fill=(10, 10, 10))
+
 def overlay(name, nom, verdict, img, top=None, carte=False, sub=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if os.environ.get("DA") == "2" and nom:
+        k = int(re.sub(r"\D.*", "", name[1:]) or 0) if name[0] in "qa" else 0
+        overlay2(im, nom, verdict, img, sub, k, len(ITEMS)); p = f"{T}/{name}.png"; im.save(p); return p
     if carte: profil_card(im, int(os.environ.get("PROFIL_CY", 1400)))
     if img and os.environ.get("PHOTOS") == "bas":     # 01/12 : « inverse le hook et les photos » → hook en haut, photo de l'aliment en bas
         e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((290, 290), Image.LANCZOS)
@@ -195,11 +264,11 @@ def _old_pick_listen(dur):
 def clip(i, vt0, dur, png, audio):
     out = f"{T}/c{i:02d}.mp4"; dur = round(dur * FFPS) / FFPS
     runs, lead = frame_plan(vt0, dur); f0 = round(vt0 * FFPS)
-    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
+    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}{_VFX},setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
     parts = []
     if BOOM.get(round(vt0, 3)) and audio[0] != "base":
         kk = BOOM[round(vt0, 3)]; nf = round(dur * FFPS); h = nf // kk + 1
-        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
+        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}{_VFX},setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
         parts = [f"[s{j}]{'reverse' if j % 2 else 'null'},setpts=PTS-STARTPTS[r{j}]" for j in range(kk)]; runs = [[f0, f0 + h - 1, 0]]; lead = 0
         vf = g + ";" + ";".join(parts) + ";" + "".join(f"[r{j}]" for j in range(kk)) + f"concat=n={kk}:v=1:a=0,trim=end_frame={nf}[v];[v][1:v]overlay=0:0[vo]"
     for j, (x, y, hold) in enumerate(runs):
