@@ -110,7 +110,7 @@ C, L, L13 = "7 h – 12 h", "7 h – 12 h / 14 h – 17 h 30", "7 h – 12 h / 1
 semaine("Semaine du 28-12", "Ma semaine du 28 décembre au 3 janvier 💛", "Fin d'année : on prépare janvier, le mois où tout le monde veut « commencer ».", [
  jour("Lundi 28", 0, C, post="TOFU : « Après les fêtes : ce que je fais (et ce que je ne fais PAS) »\nMOFU : stock"),
  jour("Mardi 29", 1, L, post="TOFU + MOFU (programmés)\nIdée stories : « On dit souvent qu'il faut se mettre au régime en janvier »"),
- jour("Mercredi 30", 2, L13, rdv="🎄 Noël Mélissa", post="BOFU : « Je commencerai en janvier » 🎯"),
+ jour("Mercredi 30", 2, L13, rdv="🎄 19 h : Noël Mélissa", post="BOFU : « Je commencerai en janvier » 🎯"),
  jour("Jeudi 31", 3, C, rdv="Réveillon du Nouvel An 🥂", post="TOFU léger (programmé)\nStories : bilan 2026 + « Et toi, ton objectif 2027 ? »", note="Rien de prévu : prépare-toi pour ce soir ✨"),
  jour("Vendredi 1er", 4, "Repos (jour férié)", post="Story : « Bonne année ! » + CTA DÉCLIC (programmé)", note="Repos total 🛋️"),
  jour("Samedi 2", 5, "Repos", post="TOFU + MOFU (programmés)", note="Préparer les 1ers contenus de janvier + bilan des chiffres de décembre"),
