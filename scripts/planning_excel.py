@@ -88,6 +88,7 @@ def jour(nom, wd, trav, rdv="", post="1 TOFU + 1 MOFU (+ Facebook)", note=None):
     else:
         m, a, s = "Messages clientes + stories du jour", "30 min prospection (inconnues) + appels découverte", "Préparer les stories du lendemain"
     if note: a = note
+    if rdv.startswith("Matin"): m = "Conciliation (prévoir le dossier) + messages clientes après"
     return [nom, trav, rdv, m, a, s, STY[wd], post]
 
 def semaine(titre_onglet, titre, sous, rows, alerte=None):
@@ -128,7 +129,7 @@ semaine("Semaine du 21-12", "Ma semaine du 21 au 27 décembre 💛", "Semaine de
 semaine("Semaine du 14-12", "Ma semaine du 14 au 20 décembre 💛", "Repos le mercredi 16 et le dimanche 20 : ce sont tes 2 jours de tournage.", [
  jour("Lundi 14", 0, C),
  jour("Mardi 15", 1, L),
- jour("Mercredi 16", 2, "Repos", note="🎬 TOURNAGE : Reels de fêtes (« Repas de fêtes : autorisé ou pas ? », « Comment profiter des fêtes sans culpabiliser ») + ce qui reste à filmer"),
+ jour("Mercredi 16", 2, "Repos", rdv="Matin : conciliation voisins ⚖️ (M. Poulain, Antenne de Justice de Hénin-Beaumont)", note="🎬 TOURNAGE : Reels de fêtes (« Repas de fêtes : autorisé ou pas ? », « Comment profiter des fêtes sans culpabiliser ») + ce qui reste à filmer"),
  jour("Jeudi 17", 3, L),
  jour("Vendredi 18", 4, L),
  jour("Samedi 19", 5, C),
