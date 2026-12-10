@@ -78,6 +78,63 @@ ws.cell(row=13, column=1, value="⚠️ Important").font = Font(bold=True, color
 ws.cell(row=13, column=2, value="Après mardi, il n'y a plus de vidéo prête : le tournage de lundi après-midi est indispensable (envoie-moi les rushs, je monte tout).")
 ws.merge_cells("B13:H13")
 
+# Semaines de décembre (horaires donnés par Hélène le 10/12)
+STY = {0: "Valeur + CTA", 1: "On dit souvent que… (quiz)", 2: "Sur moi (angle pro)", 3: "Avis / retours", 4: "Valeur + CTA", 5: "Lifestyle", 6: "Boîte à questions"}
+def jour(nom, wd, trav, rdv="", post="1 TOFU + 1 MOFU (+ Facebook)", note=None):
+    if trav == "Repos":
+        m, a, s = "Sport 🏃‍♀️ + messages clientes", "🎬 Tournage (changer de haut) ou batch cooking", "Envoyer les rushs + programmer sur Metricool"
+    elif "14 h" in trav or "13 h" in trav:
+        m, a, s = "Messages clientes (15 min) + stories du jour", "Pause midi : répondre aux commentaires (15 min)", "10 min prospection, puis repos 😴"
+    else:
+        m, a, s = "Messages clientes + stories du jour", "30 min prospection (inconnues) + appels découverte", "Préparer les stories du lendemain"
+    if note: a = note
+    return [nom, trav, rdv, m, a, s, STY[wd], post]
+
+def semaine(titre_onglet, titre, sous, rows, alerte=None):
+    ws = wb.create_sheet(titre_onglet, 0)
+    entete(ws, titre, ["Jour", "Travail", "Rendez-vous", "Matin", "Après-midi", "Soir", "Stories du jour", "À poster"],
+           [16, 18, 26, 32, 34, 26, 24, 26], sous)
+    lignes(ws, rows, h=80)
+    for i in range(5, 5 + len(rows)):
+        ws.cell(row=i, column=1).font = Font(bold=True)
+        t = ws.cell(row=i, column=2).value
+        col = "DFF5E1" if t.startswith("Repos") else (ROSE_CL if "17 h 30" in t else "FFF4D6")
+        ws.cell(row=i, column=2).fill = PatternFill("solid", fgColor=col)
+        if ws.cell(row=i, column=3).value: ws.cell(row=i, column=3).font = Font(bold=True, color=ROSE)
+    if alerte:
+        r = 6 + len(rows)
+        ws.cell(row=r, column=1, value="💡 À retenir").font = Font(bold=True, color=ROSE)
+        ws.cell(row=r, column=2, value=alerte); ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=8)
+
+C, L, L13 = "7 h – 12 h", "7 h – 12 h / 14 h – 17 h 30", "7 h – 12 h / 13 h – 17 h 30"
+semaine("Semaine du 28-12", "Ma semaine du 28 décembre au 3 janvier 💛", "Fin d'année : on prépare janvier, le mois où tout le monde veut « commencer ».", [
+ jour("Lundi 28", 0, C, post="TOFU : « Après les fêtes : ce que je fais (et ce que je ne fais PAS) »\nMOFU : stock"),
+ jour("Mardi 29", 1, L, post="TOFU + MOFU (programmés)\nIdée stories : « On dit souvent qu'il faut se mettre au régime en janvier »"),
+ jour("Mercredi 30", 2, L13, post="BOFU : « Je commencerai en janvier » 🎯"),
+ jour("Jeudi 31", 3, C, rdv="Réveillon du Nouvel An 🥂", post="TOFU léger (programmé)\nStories : bilan 2026 + « Et toi, ton objectif 2027 ? »", note="Rien de prévu : prépare-toi pour ce soir ✨"),
+ jour("Vendredi 1er", 4, "Repos (jour férié)", post="Story : « Bonne année ! » + CTA DÉCLIC (programmé)", note="Repos total 🛋️"),
+ jour("Samedi 2", 5, "Repos", post="TOFU + MOFU (programmés)", note="Préparer les 1ers contenus de janvier + bilan des chiffres de décembre"),
+ jour("Dimanche 3", 6, "Repos", post="TOFU + MOFU (programmés)", note="🎬 Tournage de la semaine (contenus « nouveau départ » sans régime)")],
+ "Janvier = le pic des « je commence lundi ». Tes BOFU « Je commencerai en janvier » et tes appels découverte doivent être prêts dès le 1er.")
+semaine("Semaine du 21-12", "Ma semaine du 21 au 27 décembre 💛", "Semaine de Noël : on programme tout avant le 24, puis repos.", [
+ jour("Lundi 21", 0, L, post="TOFU : « Repas de fêtes : autorisé ou pas ? » 🎄\nMOFU : stock"),
+ jour("Mardi 22", 1, L, post="TOFU + MOFU (programmés)\nStories : « On dit souvent qu'il faut se priver avant les fêtes »"),
+ jour("Mercredi 23", 2, L13, post="TOFU + MOFU (programmés)\n⚠️ Tout programmer jusqu'au 27 sur Metricool"),
+ jour("Jeudi 24", 3, C, rdv="Réveillon de Noël 🎄", post="TOFU : « Comment profiter des fêtes sans culpabiliser »\nStories : 2-3 lifestyle seulement", note="Rien de prévu : prépare le réveillon ✨"),
+ jour("Vendredi 25", 4, "Repos (Noël)", post="Story « Joyeux Noël » (programmée)", note="Repos total 🎁"),
+ jour("Samedi 26", 5, "Repos", post="TOFU + MOFU (programmés)\nStories lifestyle : « Le lendemain des fêtes, je fais quoi ? »", note="Balade digestive 🚶‍♀️ (story !)"),
+ jour("Dimanche 27", 6, "Repos", post="TOFU + MOFU (programmés)", note="🎬 Tournage : BOFU « Je commencerai en janvier » + contenus de fin d'année")],
+ "Pendant les fêtes, montre que TU te fais plaisir sans culpabiliser : c'est ta meilleure preuve.")
+semaine("Semaine du 14-12", "Ma semaine du 14 au 20 décembre 💛", "Repos le mercredi 16 et le dimanche 20 : ce sont tes 2 jours de tournage.", [
+ jour("Lundi 14", 0, C),
+ jour("Mardi 15", 1, L),
+ jour("Mercredi 16", 2, "Repos", note="🎬 TOURNAGE : Reels de fêtes (« Repas de fêtes : autorisé ou pas ? », « Comment profiter des fêtes sans culpabiliser ») + ce qui reste à filmer"),
+ jour("Jeudi 17", 3, L),
+ jour("Vendredi 18", 4, L),
+ jour("Samedi 19", 5, C),
+ jour("Dimanche 20", 6, "Repos", note="🎬 Tournage + programmer la semaine de Noël sur Metricool + remplir « Mes chiffres »")],
+ "3 grosses journées (mar, jeu, ven) : sur ces jours-là, seulement 15 min de messages et 10 min de prospection.")
+
 # 2. Contenus à poster
 ws = wb.create_sheet("Contenus à poster")
 entete(ws, "Mes contenus prêts à poster 🎬", ["Date prévue", "Type", "Contenu", "Instagram", "Facebook", "TikTok", "YouTube Shorts", "Posté ✓"],
