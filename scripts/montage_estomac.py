@@ -34,12 +34,12 @@ def shadow_text(im, xy, text, font, fill=WHITE, anchor="la"):
 
 def banner(im):
     d = ImageDraw.Draw(im); f = XB(58)
-    l1, l2 = "Combien de temps ces aliments", "restent dans l'estomac"
+    l1 = os.environ.get("BANNER_L1", "Combien de temps ces aliments"); l2 = os.environ.get("BANNER_L2", "restent dans l'estomac")
     w = max(d.textlength(l1, font=f), d.textlength(l2, font=f)) + 90
     y0 = int(os.environ.get("BANNER_Y", 1150))      # 01/12 : Hélène veut le bandeau plus bas → 1420
     d.rounded_rectangle(((W - w) / 2, y0, (W + w) / 2, y0 + 170), 34, fill=PINK + (255,))
     d.text((W / 2, y0 + 50), l1, font=f, fill=WHITE, anchor="mm"); d.text((W / 2, y0 + 120), l2, font=f, fill=WHITE, anchor="mm")
-    f2 = XB(54); t = "Je te le dis"; w2 = d.textlength(t, font=f2) + 60
+    f2 = XB(54); t = os.environ.get("BANNER_TAG", "Je te le dis"); w2 = d.textlength(t, font=f2) + 60
     d.rounded_rectangle(((W - w2) / 2, y0 + 170, (W + w2) / 2, y0 + 250), 14, fill=BLACK + (255,))
     d.text((W / 2, y0 + 210), t, font=f2, fill=WHITE, anchor="mm")
 
