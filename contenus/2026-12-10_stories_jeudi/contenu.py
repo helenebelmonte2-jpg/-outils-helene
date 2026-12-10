@@ -1,0 +1,16 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("Jeudi = ce que vous me dites", 62, "white"),
+                          ("Cette semaine, j'ai reçu beaucoup de messages…", 56, "dark"),
+                          ("Et ils se ressemblent tous", 46, "white")]},
+ {"bg": "dark", "blocs": [("Message reçu :", 50, "pink"),
+                          ("« Je n'arrive pas à maigrir malgré les régimes »", 62, "white"),
+                          ("Ce n'est pas un manque de volonté. Les régimes trop stricts font stocker ton corps.", 50, "pink")]},
+ {"bg": "dark", "blocs": [("Autre message :", 50, "pink"),
+                          ("« Comment bien manger sans me priver de sucreries ? »", 62, "white"),
+                          ("En les prévoyant ! Un plaisir prévu, c'est un craquage en moins.", 50, "pink")]},
+ {"bg": "pink", "blocs": [("Et toi ?", 66, "white"),
+                          ("C'est quoi TON plus gros blocage pour perdre du poids ?", 58, "dark"),
+                          ("Réponds-moi ici", 46, "white")]},
+ {"bg": "pink", "blocs": [("Tu te reconnais dans ces messages ?", 62, "white"),
+                          ("Écris-moi DÉCLIC en message", 62, "dark")]},
+]
