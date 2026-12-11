@@ -75,14 +75,19 @@ def header(im, state):
     glow_text(im, (850, 880), "Ralentit", XB(92 if state == "M" else 80), (240, 60, 140), alpha=ar)
 
 def statement(im, text, y=1080):
-    d = ImageDraw.Draw(im); f = XB(96 if len(text) <= 14 else 80)
+    d = ImageDraw.Draw(im); sz = 96 if len(text) <= 14 else 80
+    while sz > 50 and d.textlength(text, font=XB(sz)) > W - 80: sz -= 4
+    f = XB(sz)
     d.text((W / 2, y), text, font=f, fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=(20, 20, 20))
 
 def overlay(name, text, state, img=None):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); header(im, state); statement(im, text)
     if img:
-        e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((480, 480), Image.LANCZOS)
-        im.alpha_composite(e, ((W - 480) // 2, 1150))
+        e = Image.open(f"{EST}/{img}.png").convert("RGBA")
+        if os.environ.get("KEEP_RATIO"):  # garde les proportions de la photo (dans un carré de 480)
+            e.thumbnail((480, 480), Image.LANCZOS); im.alpha_composite(e, ((W - e.width) // 2, 1150 + (480 - e.height) // 2))
+        else:
+            e = e.resize((480, 480), Image.LANCZOS); im.alpha_composite(e, ((W - 480) // 2, 1150))
     p = f"{T}/{name}.png"; im.save(p); return p
 
 def clean_track(src, name):
