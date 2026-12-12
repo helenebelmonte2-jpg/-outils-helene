@@ -127,12 +127,12 @@ semaine("Semaine du 21-12", "Ma semaine du 21 au 27 décembre 💛", "Semaine de
  "Pendant les fêtes, montre que TU te fais plaisir sans culpabiliser : c'est ta meilleure preuve.")
 semaine("Semaine du 14-12", "Ma semaine du 14 au 20 décembre 💛", "Repos le mercredi 16 et le dimanche 20 : ce sont tes 2 jours de tournage.", [
  jour("Lundi 14", 0, C),
- jour("Mardi 15", 1, L),
+ (lambda r: r[:5] + ["🧀 Soir : raclette avec Claire"] + r[6:])(jour("Mardi 15", 1, L, rdv="🧀 Soir : raclette avec Claire")),
  jour("Mercredi 16", 2, "Repos", note="🎬 TOURNAGE : Reels de fêtes (« Repas de fêtes : autorisé ou pas ? », « Comment profiter des fêtes sans culpabiliser ») + ce qui reste à filmer"),
  jour("Jeudi 17", 3, L),
  jour("Vendredi 18", 4, L),
- jour("Samedi 19", 5, C),
- jour("Dimanche 20", 6, "Repos", note="🎬 Tournage + programmer la semaine de Noël sur Metricool + remplir « Mes chiffres »")],
+ (lambda r: r[:5] + ["💃 Soir : spectacle de Joy"] + r[6:])(jour("Samedi 19", 5, C, rdv="💃 Soir : spectacle de Joy")),
+ (lambda r: r[:3] + ["Sport 🏃‍♀️ tôt, puis 11 h : spectacle de danse de Yael 💃"] + r[4:])(jour("Dimanche 20", 6, "Repos", rdv="💃 11 h : spectacle de danse de Yael", note="🎬 Tournage + programmer la semaine de Noël sur Metricool + remplir « Mes chiffres »"))],
  "3 grosses journées (mar, jeu, ven) : sur ces jours-là, seulement 15 min de messages et 10 min de prospection.")
 
 # 2. Contenus à poster
