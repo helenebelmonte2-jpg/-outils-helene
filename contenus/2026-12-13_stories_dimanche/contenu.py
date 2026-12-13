@@ -1,0 +1,16 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("Dimanche = tes questions", 66, "white"),
+                          ("Pose-moi TOUTES tes questions sur la perte de poids", 58, "dark"),
+                          ("Je réponds à tout dans la semaine", 46, "white")]},
+ {"bg": "dark", "blocs": [("Question reçue cette semaine :", 50, "pink"),
+                          ("« Je fais du sport 3 à 4 fois par semaine… mais la balance ne bouge pas. Pourquoi ? »", 58, "white"),
+                          ("Le sport, c'est top ! Mais la perte de poids se joue surtout dans l'assiette.", 50, "pink")]},
+ {"bg": "dark", "blocs": [("Et parfois…", 50, "pink"),
+                          ("ton corps se raffermit AVANT que la balance bouge.", 60, "white"),
+                          ("Regarde aussi ton tour de taille et tes vêtements, pas seulement la balance.", 48, "pink")]},
+ {"bg": "dark", "blocs": [("Autre question reçue :", 50, "pink"),
+                          ("« Comment tu fais pour perdre du poids sans te priver ? »", 60, "white"),
+                          ("Je ne supprime rien. Des repas qui calent, à heures régulières… et mes plaisirs sont prévus.", 48, "pink")]},
+ {"bg": "pink", "blocs": [("Tu veux une réponse adaptée à TA vie ?", 62, "white"),
+                          ("Écris-moi DÉCLIC en message", 62, "dark")]},
+]
