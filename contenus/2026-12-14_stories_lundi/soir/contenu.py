@@ -1,0 +1,18 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("Lundi soir, petite question…", 54, "white"),
+                          ("Toi aussi, ce qui marchait avant ne marche plus ?", 64, "dark"),
+                          ("Réponds au sondage", 46, "white")]},
+ {"bg": "dark", "blocs": [("Avec les années, ton corps change :", 56, "pink"),
+                          ("ton rythme, ton sommeil, tes hormones…", 60, "white"),
+                          ("Ce n'est pas un manque de volonté.", 50, "pink")]},
+ {"bg": "pink", "blocs": [("Vrai ou faux ?", 60, "white"),
+                          ("Quand ton corps change, il faut manger ENCORE MOINS pour perdre du poids.", 58, "dark"),
+                          ("Réponds au quiz", 46, "white")]},
+ {"bg": "dark", "blocs": [("FAUX !", 72, "pink"),
+                          ("Manger moins, c'est mettre ton corps en mode économie.", 56, "white"),
+                          ("Mieux : des protéines à chaque repas, des repas réguliers… et bouger. La marche suffit !", 48, "pink")]},
+ {"bg": "pink", "blocs": [("Ce soir, dans ton assiette :", 54, "white"),
+                          ("des protéines + des légumes + un peu de féculents", 60, "dark"),
+                          ("Et toi, tu manges quoi ce soir ? Réponds-moi", 48, "white"),
+                          ("Besoin d'aide ? Écris-moi DÉCLIC", 42, "dark")]},
+]
