@@ -28,12 +28,13 @@ BA = clean(BASE, "base_a"); VA = clean(VO, "vo_a")
 parts = []; t = START; overlays = []; o = 0.0; segs = []
 TIGHT = os.environ.get("TIGHT")  # TIGHT=1 : enlève les blancs entre les aliments (coupes seulement pendant qu'elle se tait)
 fr = lambda x: START + round((x - START) * FPS) / FPS  # cale sur les images
-for k, (nom, v0, v1, a0, a1, acc, img) in enumerate(ITEMS):
+for k, (nom, v0, v1, a0, a1, acc, img, *opt) in enumerate(ITEMS):
     a1 = fr(a1)
     if TIGHT:
         tmp = f"{T}/vt{k}.wav"
         run("ffmpeg", "-v", "error", "-y", "-ss", f"{v0}", "-to", f"{v1}", "-i", VA, "-af", "silenceremove=start_periods=1:start_threshold=-38dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB", tmp)
         t = max(t, fr(a0 - dur(tmp) - 0.06 - float(os.environ.get("PAD", "0.25"))))
+        if opt: t = max(t, fr(opt[0]))  # 8e champ : début du morceau imposé (ex. après un clignement)
     slot = a0 - t
     # voix off du fruit : resserrée (blancs > 0,25 s retirés), accélérée si elle dépasse la place disponible
     vf = f"{T}/vo{k}.wav"
@@ -52,11 +53,20 @@ for k, (nom, v0, v1, a0, a1, acc, img) in enumerate(ITEMS):
     segs.append((t - START, a1 - START)); o += a1 - t
     t = a1
 if TIGHT:  # vidéo = morceaux d'origine mis bout à bout (aucune image réutilisée ni figée)
-    fcv = "".join(f"[0:v]trim=start={a:.4f}:end={b:.4f},setpts=PTS-STARTPTS[c{i}];" for i, (a, b) in enumerate(segs))
-    fcv += "".join(f"[c{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[v]"
+    XF = float(os.environ.get("XFADE", "0.2"))  # fondu court entre deux morceaux (la fin du morceau est prolongée d'autant, pendant qu'elle se tait)
+    if XF > 0 and len(segs) > 1:
+        fcv = "".join(f"[0:v]trim=start={a:.4f}:end={b + (XF if i < len(segs) - 1 else 0):.4f},setpts=PTS-STARTPTS[c{i}];" for i, (a, b) in enumerate(segs))
+        prev, off = "[c0]", 0.0
+        for i in range(1, len(segs)):
+            off += segs[i - 1][1] - segs[i - 1][0]; nxt = "[v]" if i == len(segs) - 1 else f"[x{i}]"
+            fcv += f"{prev}[c{i}]xfade=transition=fade:duration={XF}:offset={off:.4f}{nxt}" + (";" if i < len(segs) - 1 else ""); prev = nxt
+    else:
+        fcv = "".join(f"[0:v]trim=start={a:.4f}:end={b:.4f},setpts=PTS-STARTPTS[c{i}];" for i, (a, b) in enumerate(segs))
+        fcv += "".join(f"[c{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[v]"
     b2 = f"{T}/base_tight.mp4"
     run("ffmpeg", "-v", "error", "-y", "-i", base, "-filter_complex", fcv, "-map", "[v]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", b2)
     base = b2; L = dur(base)
+    json.dump([[round(a + START, 3), round(b + START, 3)] for a, b in segs], open(OUT + ".segs.json", "w"))  # morceaux de la vidéo d'origine (pour vérifier les coupes)
 open(f"{T}/a.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{T}/a.txt", "-af", f"apad,atrim=end_sample={round(L * SR)}", f"{T}/audio.wav")
 # 3) habillage posé sur la vidéo continue
