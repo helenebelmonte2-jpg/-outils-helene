@@ -1,0 +1,12 @@
+[
+ ["Le jus d'orange", 0.5, 2.3, 27.18, 27.95, false, "jus_orange"],
+ ["L'eau pétillante", 3.4, 5.0, 29.82, 30.70, true, "eau_petillante"],
+ ["Le sirop", 5.9, 7.1, 33.40, 34.20, false, "sirop"],
+ ["Le thé ou l'infusion", 8.5, 10.2, 36.06, 36.95, true, "the"],
+ ["Le café au lait sucré", 11.2, 13.1, 39.95, 40.75, false, "cafe_lait"],
+ ["L'eau citronnée", 13.6, 15.5, 43.52, 44.40, true, "eau_citron"],
+ ["Le smoothie du commerce", 16.4, 18.2, 46.07, 46.85, false, "smoothie"],
+ ["Le café noir sans sucre", 19.1, 21.3, 49.20, 50.00, true, "cafe_noir"],
+ ["Le soda", 22.4, 23.9, 51.98, 52.80, false, "soda"],
+ ["L'eau infusée maison", 25.6, 27.8, 54.55, 55.90, true, "eau_infusee"]
+]
