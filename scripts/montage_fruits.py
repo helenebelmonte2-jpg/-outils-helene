@@ -74,11 +74,12 @@ def header(im, state):
     # LABELS="bon|mauvais" change les mots ; SWAP=1 met le « mauvais » à gauche (ex. « Ventre » à gauche, « Taille fine » à droite)
     lv, lm = os.environ.get("LABELS", "Accélère|Ralentit").split("|")
     xv, xm = (850, 230) if os.environ.get("SWAP") else (230, 850)
+    LY = int(os.environ.get("LABEL_Y", "880"))  # hauteur de « Accélère / Ralentit »
     def fit(t, s):  # réduit un mot trop long pour qu'il reste dans sa moitié d'écran
         while s > 50 and d.textlength(t, font=XB(s)) > 440: s -= 4
         return XB(s)
-    glow_text(im, (xv, 880), lv, fit(lv, 92 if state == "V" else 80), (60, 220, 90), alpha=aa)
-    glow_text(im, (xm, 880), lm, fit(lm, 92 if state == "M" else 80), (240, 60, 140), alpha=ar)
+    glow_text(im, (xv, LY), lv, fit(lv, 92 if state == "V" else 80), (60, 220, 90), alpha=aa)
+    glow_text(im, (xm, LY), lm, fit(lm, 92 if state == "M" else 80), (240, 60, 140), alpha=ar)
 
 def statement(im, text, y=1080):
     d = ImageDraw.Draw(im); sz = 96 if len(text) <= 14 else 80
@@ -87,13 +88,14 @@ def statement(im, text, y=1080):
     d.text((W / 2, y), text, font=f, fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=(20, 20, 20))
 
 def overlay(name, text, state, img=None):
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); header(im, state); statement(im, text)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); header(im, state); statement(im, text, int(os.environ.get("NAME_Y", "1080")))
+    PY = int(os.environ.get("PHOTO_Y", "1150")); PS = int(os.environ.get("PHOTO_SIZE", "480"))
     if img:
         e = Image.open(f"{EST}/{img}.png").convert("RGBA")
         if os.environ.get("KEEP_RATIO"):  # garde les proportions de la photo (dans un carré de 480)
-            e.thumbnail((480, 480), Image.LANCZOS); im.alpha_composite(e, ((W - e.width) // 2, 1150 + (480 - e.height) // 2))
+            e.thumbnail((PS, PS), Image.LANCZOS); im.alpha_composite(e, ((W - e.width) // 2, PY + (PS - e.height) // 2))
         else:
-            e = e.resize((480, 480), Image.LANCZOS); im.alpha_composite(e, ((W - 480) // 2, 1150))
+            e = e.resize((PS, PS), Image.LANCZOS); im.alpha_composite(e, ((W - PS) // 2, PY))
     p = f"{T}/{name}.png"; im.save(p); return p
 
 def clean_track(src, name):
