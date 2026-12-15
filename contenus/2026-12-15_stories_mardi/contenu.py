@@ -1,0 +1,15 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("On dit souvent que…", 60, "white"),
+                          ("pour perdre du poids, il faut faire BEAUCOUP de sport.", 64, "dark"),
+                          ("Vrai ou faux ? Réponds au quiz", 46, "white")]},
+ {"bg": "dark", "blocs": [("FAUX !", 72, "pink"),
+                          ("Le sport aide, mais la perte de poids se joue surtout dans l'assiette.", 58, "white")]},
+ {"bg": "pink", "blocs": [("Tu peux faire 4 séances par semaine…", 56, "white"),
+                          ("et ne pas perdre un gramme si tu sautes des repas ou si tu manges mal le soir.", 56, "dark")]},
+ {"bg": "dark", "blocs": [("Moi ?", 64, "pink"),
+                          ("Un sport que j'aime, à MON rythme. Et souvent, juste de la marche.", 58, "white"),
+                          ("Bouger doit rester un plaisir, pas une punition.", 48, "pink")]},
+ {"bg": "pink", "blocs": [("Et toi, tu bouges combien de fois par semaine ?", 60, "dark"),
+                          ("Réponds-moi en message", 48, "white"),
+                          ("Besoin d'aide ? Écris-moi DÉCLIC", 46, "dark")]},
+]
