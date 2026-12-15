@@ -71,8 +71,14 @@ def header(im, state):
     d.rounded_rectangle(((W - w) / 2, 170, (W + w) / 2, 340), 30, fill=PINK + (255,))
     for k, l in enumerate(lines): d.text((W / 2, 215 + k * 78), l, font=f, fill=WHITE, anchor="mm")
     aa = 255 if state in (None, "V") else 70; ar = 255 if state in (None, "M") else 70
-    glow_text(im, (230, 880), "Accélère", XB(92 if state == "V" else 80), (60, 220, 90), alpha=aa)
-    glow_text(im, (850, 880), "Ralentit", XB(92 if state == "M" else 80), (240, 60, 140), alpha=ar)
+    # LABELS="bon|mauvais" change les mots ; SWAP=1 met le « mauvais » à gauche (ex. « Ventre » à gauche, « Taille fine » à droite)
+    lv, lm = os.environ.get("LABELS", "Accélère|Ralentit").split("|")
+    xv, xm = (850, 230) if os.environ.get("SWAP") else (230, 850)
+    def fit(t, s):  # réduit un mot trop long pour qu'il reste dans sa moitié d'écran
+        while s > 50 and d.textlength(t, font=XB(s)) > 440: s -= 4
+        return XB(s)
+    glow_text(im, (xv, 880), lv, fit(lv, 92 if state == "V" else 80), (60, 220, 90), alpha=aa)
+    glow_text(im, (xm, 880), lm, fit(lm, 92 if state == "M" else 80), (240, 60, 140), alpha=ar)
 
 def statement(im, text, y=1080):
     d = ImageDraw.Draw(im); sz = 96 if len(text) <= 14 else 80
