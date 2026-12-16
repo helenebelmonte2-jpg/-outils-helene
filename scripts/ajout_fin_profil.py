@@ -3,6 +3,7 @@ Usage : SEGS="60.367-61.40,61.62-63.3" PROFIL=carte.png python3 ajout_fin_profil
 - SEGS : morceaux de la vidéo d'origine (en secondes) ; le 1er est collé sans fondu (il continue la vidéo si le Reel s'arrête au même moment),
   les suivants arrivent avec un fondu de XFADE s (0.2 par défaut).
 - TEXTE="Abonne-toi à|@helene_belmonte_", TEXT_Y (1170), PROFIL_W (980), PROFIL_CY (1560).
+- PINGPONG=1 : rejoue la fin à l'envers pour l'allonger (seulement si elle est immobile).
 - Son : silence sur la fin (elle se tait)."""
 import sys, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -46,6 +47,10 @@ for i, c in enumerate(clips[1:]):
     o = f"{T}/x{i}.mp4"; d0 = dur(end)
     run("ffmpeg", "-v", "error", "-y", "-i", end, "-i", c, "-filter_complex", f"[0][1]xfade=transition=fade:duration={XF}:offset={d0 - XF:.3f}",
         "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", o); end = o
+if os.environ.get("PINGPONG"):  # PINGPONG=1 : la fin est rejouée à l'envers (plan immobile → fin plus longue sans image figée)
+    pp = f"{T}/pp.mp4"
+    run("ffmpeg", "-v", "error", "-y", "-i", end, "-filter_complex", "[0]split[a][b];[b]reverse,trim=start_frame=1[r];[a][r]concat=n=2:v=1[v]", "-map", "[v]",
+        "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", pp); end = pp
 endo = f"{T}/end_ov.mp4"; LE = dur(end)
 run("ffmpeg", "-v", "error", "-y", "-i", end, "-i", ov, "-f", "lavfi", "-t", f"{LE:.3f}", "-i", f"anullsrc=r={SR}:cl=stereo",
     "-filter_complex", "[0][1]overlay=0:0:format=auto[v]", "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
