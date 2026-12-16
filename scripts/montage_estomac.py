@@ -62,10 +62,18 @@ def overlay(name, nom, duree, img, top=None, carte=False):
         e = Image.open(f"{EST}/{img}.png").convert("RGBA").resize((500, 500), Image.LANCZOS)
         im.alpha_composite(e, (560, 170) if not BAS else (560, 1240))
     if nom:
-        f = XB(108 if len(nom) <= 9 else 92); shadow_text(im, (60, 300 if not BAS else 1340), nom, f)
+        sz = 108 if len(nom) <= 9 else 92
+        while sz > 76 and ImageDraw.Draw(im).textlength(nom, font=XB(sz)) > 500: sz -= 4   # noms longs : jamais sous l'estomac
+        y_nom = 300 if not BAS else 1340
+        if ImageDraw.Draw(im).textlength(nom, font=XB(sz)) > 500 and " " in nom:   # trop long : sur 2 lignes
+            mots = nom.split(" "); k = max(range(1, len(mots)), key=lambda i: -abs(len(" ".join(mots[:i])) - len(" ".join(mots[i:]))))
+            for j, ln in enumerate((" ".join(mots[:k]), " ".join(mots[k:]))): shadow_text(im, (60, y_nom + j * 86), ln, XB(sz))
+            dy_duree = 86
+        else:
+            shadow_text(im, (60, y_nom), nom, XB(sz)); dy_duree = 0
     if duree:
         d = ImageDraw.Draw(im); f = XB(84); w = d.textlength(duree, font=f) + 60
-        yy = 450 if not BAS else 1490
+        yy = (450 if not BAS else 1490) + (dy_duree if nom else 0)
         d.rounded_rectangle((50, yy, 50 + w, yy + 110), 30, fill=WHITE + (255,))
         d.text((50 + w / 2, yy + 55), duree, font=f, fill=PINK, anchor="mm")
     if top:
