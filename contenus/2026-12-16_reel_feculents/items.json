@@ -90,10 +90,15 @@
   "Les pommes de terre vapeur",
   22.14,
   23.23,
-  49.3,
+  49.333,
   50.09,
   true,
-  "pdt"
+  "pdt",
+  null,
+  [
+   46.43,
+   47.55
+  ]
  ],
  [
   "Le gratin",
