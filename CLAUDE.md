@@ -88,7 +88,7 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **Pas de photos avant/après, jamais** : elle ne veut pas les partager (période difficile). Ne plus les proposer.
 - **Famille (dit par Hélène le 16/12)** : parents **Robert et Catherine**, très présents, elle est très fusionnelle avec eux deux ; sœur **Sarah**, beau-frère **Fabien** ; 3 nièces **Elsa, Yael et Joy** (très chères à son cœur ; spectacles de Joy et Yael les 19 et 20/12). Elle passe son temps avec eux. Portrait complet : `business/Portrait_Helene.pdf`.
 - **Passions (16/12)** : **l'équitation** (arrêtée à cause du dos, elle compte reprendre) et **la musculation**. Peu d'amis mais choisis : elle aime les gens loyaux. **« La loyauté est ma principale qualité. »**
-- **Son rêve (16/12)** : « Je rêve que mon business fonctionne. Ça, c'est une certitude. » (pas beaucoup d'autres rêves). Portrait terminé.
+- **Son rêve (16/12)** : « Je rêve que mon business fonctionne. Ça, c'est une certitude. » + **faire du cheval à la plage**. Portrait terminé.
 
 ## Règles visuelles
 - **Photo de profil choisie (24/11) : la photo « jardin »** (haut blanc, lumière dorée, fond vert) → `contenus/photos/photo_profil_finale.jpg` (1080x1080). Autres candidates dans `contenus/photos/candidate_profil_*.png`.
