@@ -1,30 +1,29 @@
-# Tournage du 16/12 : 10 TOFU (d'après mes Reels qui marchent le plus)
+# Tournage du 16/12 : 10 TOFU (v2 : 5 formats qui marchent chez moi + 5 formats tendance)
 
-Règles : immobile 2 s après chaque réponse, pas de tête tournée, 1 s de pause entre deux mots, changer de haut (A / B / C).
-Je ne filme QUE mes réponses : les noms des aliments viendront de ma voix off (dictaphone), dans l'ordre de la liste.
+Règles : immobile 2 s après chaque réponse, pas de tête tournée, 1 s de pause entre deux mots, changer de haut.
+Pour les quiz, je ne filme QUE mes réponses : les noms viennent de ma voix off (dictaphone), dans l'ordre.
 
-## HAUT A
-1. Ventre ou taille fine ? Ton petit-déj — dire « Ventre », « Taille fine »… en alternance, 12 fois (V en premier)
-   V croissant · TF fromage blanc + fruits rouges · V céréales chocolatées · TF flocons d'avoine · V pain blanc + confiture · TF 2 œufs + pain complet · V brioche · TF skyr + 1 poignée de granola · V pâte à tartiner · TF 1 fruit + une poignée d'amandes
-2. Ventre ou taille fine ? Ton dîner — même rush possible (2e prise de 12 mots)
-   V pizza · TF poulet + légumes + riz · V burger frites · TF soupe de légumes + œuf · V pâtes carbonara · TF poisson + patate douce · V croque-monsieur · TF omelette + salade · V plat préparé · TF wok de légumes + crevettes
-3. Ventre ou taille fine ? Au resto — 3e prise de 12 mots
-   V nems · TF brochettes · V pizza 4 fromages · TF pavé de saumon + légumes · V frites · TF salade composée sans sauce · V tiramisu · TF salade de fruits · V corbeille de pain + beurre · TF eau pétillante citron
+## A. Mes 5 formats gagnants (mes stats)
+1. Estomac partie 2 (record 32,8 K Insta / 549 K Facebook) — dire les durées dans l'ordre + phrase de fin :
+   pastèque 20 min · carotte crue 50 min · saumon 1 h · flocons d'avoine 1 h 30 · fromage blanc 1 h 30 · pâtes 2 h · lentilles 2 h · bœuf 3-4 h · gruyère 4 h · porc 4-5 h (repères approximatifs, à valider)
+2. Mythe ou vérité partie 3 — « Mythe » / « Vérité » en alternance, 12 fois (Mythe d'abord) :
+   pain fait grossir M · eau = moins de grignotage V · supprimer le sucre M · légumes à chaque repas V · jus de fruit = fruit M · protéines calent V · fromage interdit M · marcher après le repas V · abdos = ventre plat M · un écart ne ruine pas la semaine V
+3. Ventre ou taille fine ? Ton petit-déj — « Ventre » / « Taille fine » en alternance, 12 fois (Ventre d'abord) :
+   croissant · fromage blanc + fruits rouges · céréales chocolatées · flocons d'avoine · pain blanc + confiture · 2 œufs + pain complet · brioche · skyr + granola · pâte à tartiner · fruit + amandes
+4. Les féculents qui accélèrent / ralentissent — A R A R R A R A R A R A R (13 mots) :
+   patate douce · frites · riz complet · pâtes à la crème · pain de mie blanc · quinoa · croissant · lentilles · chips · pommes de terre vapeur · gratin · flocons d'avoine · nouilles instantanées
+   BONUS (même rush, rien à filmer) : les sauces — moutarde · mayo · citron · ketchup · béarnaise · sauce yaourt · crème fraîche · tomate maison · barbecue · vinaigrette maison · sauce burger · herbes et épices · sauce fromagère
+5. J'achète / J'achète pas, rayon petit-déj et goûter — verdict + 1 phrase (main à droite = J'achète, à gauche = J'achète pas) :
+   ❌ céréales fourrées · ✅ flocons d'avoine · ❌ biscuits « healthy » · ✅ skyr · ✅ compote sans sucres ajoutés · ❌ jus multivitaminé · ✅ pain complet · ❌ barres chocolatées
 
-## HAUT B
-4. Combien de temps ces aliments restent dans l'estomac ? Partie 2 (mon record : 32,8 K Insta, 549 K Facebook) — dire les durées dans l'ordre, puis la phrase de fin
-   pastèque 20 min · carotte crue 50 min · saumon 1 h · flocons d'avoine 1 h 30 · fromage blanc 1 h 30 · pâtes 2 h · lentilles 2 h · bœuf 3 à 4 h · gruyère 4 h · porc 4 à 5 h
-   (repères approximatifs, comme pour la partie 1 : à valider)
-5. Mythe ou vérité ? Partie 3 — dire « Mythe », « Vérité »… en alternance, 12 fois (Mythe en premier)
-   M Le pain fait grossir · V Boire de l'eau aide à moins grignoter · M Il faut supprimer le sucre complètement · V Des légumes à chaque repas aident à perdre du poids · M Un jus de fruit vaut un fruit · V Les protéines calent plus longtemps · M Le fromage est interdit en perte de poids · V Marcher après le repas aide la digestion · M Faire des abdos fait perdre le ventre · V Un écart ne ruine pas ta semaine
-6. J'achète / J'achète pas ? Partie 2 : rayon petit-déj et goûter — à chaque fois le verdict + 1 phrase courte (main à DROITE de l'écran pour « J'achète », à GAUCHE pour « J'achète pas »)
-   ❌ céréales fourrées « trop de sucre, tu as faim à 10 h » · ✅ flocons d'avoine « ça cale toute la matinée » · ❌ biscuits « healthy » « healthy sur le paquet, pas dans le ventre » · ✅ skyr « plein de protéines » · ✅ compote sans sucres ajoutés « avec quelques amandes, ça cale » · ❌ jus multivitaminé « du sucre en bouteille » · ✅ pain complet « des fibres, ça tient au ventre » · ❌ barres chocolatées « un goûter qui te laisse affamée »
-
-## HAUT C
-7. Les féculents qui accélèrent / ralentissent ta perte de poids — dire « Accélère » / « Ralentit » dans l'ordre A R A R R A R A R A R A R (13 mots)
-   patate douce A · frites R · riz complet A · pâtes à la crème R · pain de mie blanc R · quinoa A · croissant R · lentilles A · chips R · pommes de terre vapeur A · gratin R · flocons d'avoine A · nouilles instantanées R
-8. Les sauces qui accélèrent / ralentissent ta perte de poids — LE MÊME RUSH que le n° 7 (rien à refilmer)
-   moutarde A · mayonnaise R · jus de citron A · ketchup R · béarnaise R · sauce yaourt + herbes A · crème fraîche R · sauce tomate maison A · sauce barbecue R · vinaigrette maison (1 c.) A · sauce burger R · herbes et épices A · sauce fromagère R
-9. Prise de poids / Perte de poids, partie 2 — dire « Le matin, le midi, la collation, le soir » en levant puis en baissant les mains (comme la 1re)
-10. Ça ou ça ? Lequel cale le mieux ? — montrer du doigt et dire « Celui-là ! », côté G ou D dans cet ordre : G D D G D G G D
-    pomme (G) / jus de pomme · croissant / 2 tartines complètes (D) · gâteau de riz / skyr (D) · œuf dur (G) / barre de céréales · chips / amandes (D) · fromage blanc (G) / crème dessert · soupe de légumes (G) / soupe de nouilles · biscuits / banane (D)
+## B. 5 formats tendance dans la niche perte de poids
+6. « Remplace ça… par ça » (swaps) — face caméra, 5 échanges, une phrase chacun ; j'ajoute les photos :
+   « Remplace ton jus d'orange par une orange entière » · « ton paquet de chips par une poignée d'amandes » · « ta crème dessert par un skyr + cacao » · « tes céréales chocolatées par des flocons d'avoine » · « ton soda par une eau pétillante citron »
+   Hook : « 5 échanges qui m'ont fait perdre du poids sans me priver »
+7. Les fibres (le sujet nutrition de 2026) — en MARCHANT (nouveau format, conseil de la formation) :
+   « Tout le monde parle de protéines… mais ce qui m'a vraiment aidée à arrêter de grignoter, ce sont les fibres. » + 5 aliments : lentilles, flocons d'avoine, poire, framboises, légumes verts. « Elles calent, elles aident ton ventre, et tu ne te prives de rien. »
+8. « Ce que je mange dans ma journée » (vlog) — pas de face caméra obligatoire : je filme 3 secondes de chaque repas (petit-déj, déjeuner, collation, dîner) + ma voix off. Hook : « Ce que je mange dans une journée pour perdre du poids sans me priver »
+9. « Tu crois que c'est healthy ? » (calories cachées) — « Healthy » / « Piège » en alternance, 8 fois :
+   salade César (piège) · soupe de légumes (healthy) · smoothie du commerce (piège) · fromage blanc (healthy) · granola industriel (piège) · œufs (healthy) · wrap au poulet du commerce (piège) · poêlée de légumes (healthy)
+10. Mentalité (demandée par Jonathan) : « Je commencerai en janvier » — face caméra, 30 à 45 s :
+   « Tu te dis "je commence en janvier" ? Je vais te dire ce qui se passe en janvier : la plupart abandonnent avant la fin du mois. Pas parce qu'elles sont nulles. Parce qu'elles attendent un déclic au lieu de commencer petit. Commencer maintenant, ce n'est pas te priver pendant les fêtes. C'est juste garder 2 ou 3 repères. Et en janvier, tu as déjà de l'avance. Écris-moi DÉCLIC en message. »
