@@ -1,0 +1,16 @@
+STORIES = [
+ {"bg": "pink", "blocs": [("Mercredi, c'est mon jour de repos…", 58, "white"),
+                          ("et pourtant, j'ai passé la journée à filmer !", 64, "dark"),
+                          ("Tu veux voir ce qui arrive ? Réponds au sondage", 44, "white")]},
+ {"bg": "dark", "blocs": [("Pourquoi je fais tout ça ?", 64, "pink"),
+                          ("Parce que chaque jour, tu me poses les mêmes questions :", 52, "white"),
+                          ("« Je peux manger ça ? » « Ça fait grossir ? »", 54, "pink")]},
+ {"bg": "pink", "blocs": [("Mon métier, ce n'est pas de te donner une liste d'interdits.", 58, "dark"),
+                          ("C'est de t'apprendre à choisir… sans te priver.", 60, "white")]},
+ {"bg": "dark", "blocs": [("Petit avant-goût :", 56, "pink"),
+                          ("Le pain fait grossir ?", 72, "white"),
+                          ("Vrai ou faux ? Réponds au quiz. La réponse arrive dans mes prochains Reels !", 44, "pink")]},
+ {"bg": "pink", "blocs": [("Et toi, c'est quoi l'aliment sur lequel tu doutes le plus ?", 58, "dark"),
+                          ("Dis-le-moi en message, je te réponds", 46, "white"),
+                          ("Besoin d'aide ? Écris-moi DÉCLIC", 46, "dark")]},
+]
