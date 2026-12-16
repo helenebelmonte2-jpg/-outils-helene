@@ -90,10 +90,15 @@
   "La vinaigrette maison",
   20.43,
   21.49,
-  49.3,
+  49.333,
   50.09,
   true,
-  "vinaigrette"
+  "vinaigrette",
+  null,
+  [
+   46.43,
+   47.55
+  ]
  ],
  [
   "La sauce burger",
