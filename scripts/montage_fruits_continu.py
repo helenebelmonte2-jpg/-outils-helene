@@ -35,8 +35,10 @@ for k, (nom, v0, v1, a0, a1, acc, img, *opt) in enumerate(ITEMS):
         tmp = f"{T}/vt{k}.wav"
         run("ffmpeg", "-v", "error", "-y", "-ss", f"{v0}", "-to", f"{v1}", "-i", VA, "-af", "silenceremove=start_periods=1:start_threshold=-38dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB", tmp)
         t = max(t, fr(a0 - dur(tmp) - 0.06 - float(os.environ.get("PAD", "0.25"))))
-        if opt: t = max(t_prev, fr(opt[0]))  # 8e champ : début du morceau imposé (plus tôt ou plus tard, ex. pour éviter un clignement)
-    slot = a0 - t
+        if opt and opt[0] is not None: t = max(t_prev, fr(opt[0]))  # 8e champ : début du morceau imposé (plus tôt ou plus tard, ex. pour éviter un clignement)
+    LR = opt[1] if TIGHT and len(opt) > 1 else None   # 9e champ [debut, fin] : plan d'écoute pris AILLEURS (ex. elle baisse la tête juste avant sa réponse)
+    if LR: t = fr(LR[0])
+    slot = (fr(LR[1]) - t) if LR else a0 - t
     # voix off du fruit : resserrée (blancs > 0,25 s retirés), accélérée si elle dépasse la place disponible
     vf = f"{T}/vo{k}.wav"
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{v0}", "-to", f"{v1}", "-i", VA, "-af", "silenceremove=start_periods=1:start_threshold=-38dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB", vf)
@@ -50,8 +52,9 @@ for k, (nom, v0, v1, a0, a1, acc, img, *opt) in enumerate(ITEMS):
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{a0}", "-to", f"{a1}", "-i", BA, "-af", f"afade=t=in:d=0.03,afade=t=out:st={a1 - a0 - 0.05:.3f}:d=0.05,apad,atrim=end_sample={round((a1 - a0) * SR)}", "-ar", str(SR), "-ac", "2", ans)
     parts += [seg, ans]
     overlays.append((g["overlay"](f"q{k}", nom, None, img), o, o + slot))
-    overlays.append((g["overlay"](f"a{k}", nom, "V" if acc else "M", img), o + slot, o + a1 - t))
-    segs.append((t - START, a1 - START)); o += a1 - t
+    overlays.append((g["overlay"](f"a{k}", nom, "V" if acc else "M", img), o + slot, o + slot + a1 - (fr(a0) if LR else a0)))
+    if LR: segs += [(t - START, fr(LR[1]) - START), (fr(a0) - START, a1 - START)]; o += slot + a1 - fr(a0)
+    else: segs.append((t - START, a1 - START)); o += a1 - t
     t = a1
 if TIGHT:  # vidéo = morceaux d'origine mis bout à bout (aucune image réutilisée ni figée)
     XF = float(os.environ.get("XFADE", "0.2"))  # fondu court entre deux morceaux (la fin du morceau est prolongée d'autant, pendant qu'elle se tait)

@@ -43,7 +43,12 @@
   36.03,
   36.9,
   false,
-  "pain_mie"
+  "pain_mie",
+  null,
+  [
+   33.0,
+   34.1
+  ]
  ],
  [
   "Le quinoa",
