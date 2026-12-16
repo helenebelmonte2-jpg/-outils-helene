@@ -1,5 +1,5 @@
 STORIES = [
- {"bg": "pink", "blocs": [("Premier mercredi de repos de l'année…", 58, "white"),
+ {"bg": "pink", "blocs": [("Exceptionnellement en repos ce mercredi…", 58, "white"),
                           ("et pourtant, j'ai passé la journée à filmer !", 64, "dark"),
                           ("Tu veux voir ce qui arrive ? Réponds au sondage", 44, "white")]},
  {"bg": "dark", "blocs": [("Pourquoi je fais tout ça ?", 64, "pink"),
