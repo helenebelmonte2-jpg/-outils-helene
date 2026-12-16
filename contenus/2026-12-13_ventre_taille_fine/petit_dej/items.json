@@ -1,0 +1,79 @@
+[
+ [
+  "Le croissant",
+  3.0,
+  3.72,
+  57.4,
+  58.65,
+  false,
+  "croissant",
+  null,
+  [
+   56.15,
+   57.05
+  ]
+ ],
+ [
+  "Fromage blanc + fruits rouges",
+  4.76,
+  6.86,
+  60.2,
+  61.12,
+  true,
+  "fromage_blanc"
+ ],
+ [
+  "Les céréales chocolatées",
+  7.69,
+  9.02,
+  62.69,
+  63.56,
+  false,
+  "cereales"
+ ],
+ [
+  "Les flocons d'avoine",
+  9.89,
+  11.03,
+  65.75,
+  66.67,
+  true,
+  "avoine"
+ ],
+ [
+  "Pain blanc + confiture",
+  12.13,
+  13.71,
+  68.3,
+  69.2,
+  false,
+  "pain_confiture"
+ ],
+ [
+  "2 œufs + pain complet",
+  16.43,
+  18.05,
+  70.42,
+  71.13,
+  true,
+  "oeufs_pain"
+ ],
+ [
+  "La pâte à tartiner",
+  26.65,
+  27.83,
+  72.88,
+  73.77,
+  false,
+  "pate_tartiner"
+ ],
+ [
+  "Un fruit + des amandes",
+  29.11,
+  30.38,
+  75.03,
+  75.91,
+  true,
+  "fruit_amandes"
+ ]
+]
