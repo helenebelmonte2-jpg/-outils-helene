@@ -1,0 +1,166 @@
+[
+ [
+  "Les céréales fourrées",
+  false,
+  0.9,
+  2.32,
+  1.73,
+  4.51,
+  "cereales_fourrees",
+  [
+   [
+    1.73,
+    ""
+   ],
+   [
+    2.32,
+    "Trop de sucre, tu as faim à 10 h"
+   ]
+  ],
+  1.73
+ ],
+ [
+  "Les flocons d'avoine",
+  true,
+  3.13,
+  4.5,
+  6.46,
+  8.6,
+  "avoine",
+  [
+   [
+    6.46,
+    ""
+   ],
+   [
+    7.0,
+    "Ça cale toute la matinée"
+   ]
+  ],
+  6.46
+ ],
+ [
+  "Les biscuits allégés",
+  false,
+  5.26,
+  6.87,
+  10.41,
+  14.12,
+  "biscuits",
+  [
+   [
+    10.41,
+    ""
+   ],
+   [
+    11.04,
+    "Écrit « léger » sur le paquet…"
+   ],
+   [
+    12.6,
+    "… mais pas léger du tout"
+   ]
+  ],
+  10.41
+ ],
+ [
+  "Le skyr",
+  true,
+  7.97,
+  8.9,
+  15.43,
+  18.35,
+  "skyr",
+  [
+   [
+    15.43,
+    ""
+   ],
+   [
+    16.7,
+    "Plein de protéines, et ça cale"
+   ]
+  ],
+  15.43
+ ],
+ [
+  "La compote sans sucre",
+  true,
+  9.75,
+  11.65,
+  20.14,
+  22.86,
+  "compote",
+  [
+   [
+    20.14,
+    ""
+   ],
+   [
+    20.84,
+    "Avec quelques amandes, c'est parfait"
+   ]
+  ],
+  20.14
+ ],
+ [
+  "Le jus multivitaminé",
+  false,
+  12.51,
+  14.22,
+  23.7,
+  25.92,
+  "jus_multi",
+  [
+   [
+    23.7,
+    ""
+   ],
+   [
+    24.3,
+    "Trop de sucre en bouteille"
+   ]
+  ],
+  23.7
+ ],
+ [
+  "Le pain complet",
+  true,
+  15.2,
+  16.43,
+  28.56,
+  31.2,
+  "pain_complet",
+  [
+   [
+    28.56,
+    ""
+   ],
+   [
+    29.06,
+    "Des fibres, ça tient au ventre"
+   ]
+  ],
+  28.56
+ ],
+ [
+  "Les barres chocolatées",
+  false,
+  17.67,
+  19.13,
+  34.68,
+  37.87,
+  "barre",
+  [
+   [
+    34.68,
+    ""
+   ],
+   [
+    35.26,
+    "Un goûter qui te laisse affamée"
+   ]
+  ],
+  34.68
+ ]
+]

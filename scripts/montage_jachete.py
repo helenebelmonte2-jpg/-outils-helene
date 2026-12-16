@@ -50,13 +50,15 @@ def buttons(im, verdict):
     for txt, x0, x1, on in (("J'achète pas", 50, 580, verdict in (None, False)), ("J'achète", 610, 1030, verdict in (None, True))):
         lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
         grow = 14 if verdict is not None and on else 0
-        d.rounded_rectangle((x0 - grow, 1060 - grow, x1 + grow, 1180 + grow), 30, fill=PINK + (255,))
-        d.text(((x0 + x1) / 2, 1120), txt, font=XB(76 if grow else 70), fill=WHITE, anchor="mm")
+        by = int(os.environ.get("BTN_Y", 1060))   # 16/12 : boutons remontés au-dessus du visage si elle est cadrée bas
+        d.rounded_rectangle((x0 - grow, by - grow, x1 + grow, by + 120 + grow), 30, fill=PINK + (255,))
+        d.text(((x0 + x1) / 2, by + 60), txt, font=XB(76 if grow else 70), fill=WHITE, anchor="mm")
         if not on: lay.putalpha(lay.getchannel("A").point(lambda v: v * 70 // 255))
         im.alpha_composite(lay)
 
-def subtitle(im, text, y=1440):
+def subtitle(im, text, y=None):
     if not text: return
+    y = y or int(os.environ.get("SUB_Y", 1440))
     d = ImageDraw.Draw(im); f = XB(62); words, lines, cur = text.split(), [], ""
     for w_ in words:
         t = (cur + " " + w_).strip()
@@ -155,7 +157,7 @@ def overlay(name, nom, verdict, img, top=None, carte=False, sub=None):
     if nom:
         header(im, verdict); buttons(im, verdict)
         d = ImageDraw.Draw(im); f = XB(104 if len(nom) <= 12 else 86)
-        d.text((W / 2, 1305), nom.replace("\n", " "), font=f, fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=(10, 10, 10))
+        d.text((W / 2, int(os.environ.get("NAME_Y", 1305))), nom.replace("\n", " "), font=f, fill=WHITE, anchor="mm", stroke_width=9, stroke_fill=(10, 10, 10))
     if top:
         d = ImageDraw.Draw(im)
         for k, ln in enumerate(top): shadow_text(im, (W / 2, int(os.environ.get("TOP_Y", 330)) + k * 105), ln, XB(80), anchor="mm")
@@ -299,9 +301,11 @@ for k, it in enumerate(ITEMS, 1):
     # 01/12 : plan d'écoute = le moment JUSTE AVANT sa réponse (fin donnée en 9e champ) : son geste vers le bouton
     # arrive en même temps que « J'achète » / « J'achète pas » (avant, un plan pris ailleurs la montrait pointer l'autre bouton)
     lt = (it[8] - vd) if len(it) > 8 else pick_listen(vd)
+    FREEZE = True
     clips.append(clip(len(clips), lt, vd, overlay(f"q{k}", nom, None, img), (vf, 0.0)))
     ts = [a0] + [c[0] for c in chunks[1:]] + [a1]
     for j, c in enumerate(chunks):
+        FREEZE = not os.environ.get("NOFREEZE")   # 16/12 : NOFREEZE=1 → ses réponses toujours en images réelles (jamais figées)
         clips.append(clip(len(clips), ts[j], ts[j + 1] - ts[j], overlay(f"a{k}_{j}", nom, ok, img, sub=c[1]), ("base", ts[j])))
 FREEZE = False
 for k, e in enumerate(END, 1):
