@@ -87,7 +87,8 @@ Docs business : contrat, mail de bienvenue, questionnaire de profil alimentaire,
 - **Ne plus parler de « 10 kg » (26/11)** dans les stories et le carrousel : dire « j'ai perdu du poids et je ne l'ai jamais repris ». (Le chiffre reste encore sur d'anciens contenus : couverture Facebook, stories à la une « Qui suis-je » / « Mon programme » : lui demander si on les change.)
 - **Pas de photos avant/après, jamais** : elle ne veut pas les partager (période difficile). Ne plus les proposer.
 - **Famille (dit par Hélène le 16/12)** : parents **Robert et Catherine**, très présents, elle est très fusionnelle avec eux deux ; sœur **Sarah**, beau-frère **Fabien** ; 3 nièces **Elsa, Yael et Joy** (très chères à son cœur ; spectacles de Joy et Yael les 19 et 20/12). Elle passe son temps avec eux. Portrait complet : `business/Portrait_Helene.pdf`.
-- À compléter : passions en dehors du travail, rêves (si elle le souhaite).
+- **Passions (16/12)** : **l'équitation** (arrêtée à cause du dos, elle compte reprendre) et **la musculation**. Peu d'amis mais choisis : elle aime les gens loyaux. **« La loyauté est ma principale qualité. »**
+- À compléter : ses rêves (si elle le souhaite).
 
 ## Règles visuelles
 - **Photo de profil choisie (24/11) : la photo « jardin »** (haut blanc, lumière dorée, fond vert) → `contenus/photos/photo_profil_finale.jpg` (1080x1080). Autres candidates dans `contenus/photos/candidate_profil_*.png`.
