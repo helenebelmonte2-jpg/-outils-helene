@@ -31,10 +31,11 @@ fr = lambda x: START + round((x - START) * FPS) / FPS  # cale sur les images
 for k, (nom, v0, v1, a0, a1, acc, img, *opt) in enumerate(ITEMS):
     a1 = fr(a1)
     if TIGHT:
+        t_prev = t
         tmp = f"{T}/vt{k}.wav"
         run("ffmpeg", "-v", "error", "-y", "-ss", f"{v0}", "-to", f"{v1}", "-i", VA, "-af", "silenceremove=start_periods=1:start_threshold=-38dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-38dB", tmp)
         t = max(t, fr(a0 - dur(tmp) - 0.06 - float(os.environ.get("PAD", "0.25"))))
-        if opt: t = max(t, fr(opt[0]))  # 8e champ : début du morceau imposé (ex. après un clignement)
+        if opt: t = max(t_prev, fr(opt[0]))  # 8e champ : début du morceau imposé (plus tôt ou plus tard, ex. pour éviter un clignement)
     slot = a0 - t
     # voix off du fruit : resserrée (blancs > 0,25 s retirés), accélérée si elle dépasse la place disponible
     vf = f"{T}/vo{k}.wav"
@@ -73,7 +74,7 @@ run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{T}/a.t
 inputs = ["-i", base, "-i", f"{T}/audio.wav"]; fc = []; last = "[0:v]"
 for i, (png, s, e) in enumerate(overlays):
     inputs += ["-i", png]; nxt = f"[v{i}]"
-    fc.append(f"{last}[{i + 2}:v]overlay=0:0:enable='between(t,{s:.3f},{e - 0.001:.3f})'{nxt}"); last = nxt
+    fc.append(f"{last}[{i + 2}:v]overlay=0:0:enable='gte(t,{s - 0.005:.4f})*lt(t,{e - 0.005:.4f})'{nxt}"); last = nxt
 run("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", last, "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT)
 print("OK", OUT, round(L, 2))

@@ -1,0 +1,122 @@
+[
+ [
+  "La patate douce",
+  2.52,
+  3.3,
+  25.37,
+  26.18,
+  true,
+  "patate_douce"
+ ],
+ [
+  "Les frites",
+  4.7,
+  5.12,
+  27.07,
+  28.13,
+  false,
+  "frites"
+ ],
+ [
+  "Le riz complet",
+  6.4,
+  7.12,
+  29.57,
+  30.41,
+  true,
+  "riz"
+ ],
+ [
+  "Les pâtes à la crème",
+  8.96,
+  9.72,
+  32.03,
+  32.84,
+  false,
+  "pates_creme",
+  30.65
+ ],
+ [
+  "Le pain de mie blanc",
+  12.25,
+  13.25,
+  36.03,
+  36.9,
+  false,
+  "pain_mie"
+ ],
+ [
+  "Le quinoa",
+  15.09,
+  15.62,
+  38.05,
+  38.89,
+  true,
+  "quinoa"
+ ],
+ [
+  "Le croissant",
+  16.63,
+  17.2,
+  40.88,
+  41.66,
+  false,
+  "croissant"
+ ],
+ [
+  "Les lentilles",
+  18.54,
+  19.15,
+  43.09,
+  43.89,
+  true,
+  "lentilles"
+ ],
+ [
+  "Les chips",
+  20.61,
+  21.08,
+  45.19,
+  45.84,
+  false,
+  "chips"
+ ],
+ [
+  "Les pommes de terre vapeur",
+  22.14,
+  23.23,
+  49.3,
+  50.09,
+  true,
+  "pdt"
+ ],
+ [
+  "Le gratin",
+  24.4,
+  24.99,
+  51.81,
+  52.65,
+  false,
+  "gratin",
+  50.7
+ ],
+ [
+  "Les flocons d'avoine",
+  26.22,
+  27.23,
+  56.5,
+  57.27,
+  true,
+  "avoine",
+  55.447
+ ],
+ [
+  "Les nouilles instantanées",
+  29.0,
+  30.23,
+  59.46,
+  60.36,
+  false,
+  "nouilles"
+ ]
+]
