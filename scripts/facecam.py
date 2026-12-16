@@ -88,6 +88,33 @@ for k, c in enumerate(chunks):
     e = min(e, remap(c[-1][1]) + 0.5)
     fc.append(f"{last}[{k + 2}:v]overlay=0:{SUB_Y - 100}:enable='gte(t,{s - 0.005:.3f})*lt(t,{e - 0.005:.3f})'[o{k}]"); last = f"[o{k}]"
 
+# 3b) CARDS=cartes.json : [[debut, fin, "photo_avant.png", "photo_apres.png"], ...] (temps absolus) → « ça → ça » :
+#     photo barrée en rouge à gauche, flèche, photo validée en vert à droite (la 2e apparaît quand elle dit « par »)
+if os.environ.get("CARDS"):
+    CY = int(os.environ.get("CARDS_Y", 470)); S2 = 250
+    def card(im, x, path, ok):
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((x + 4, CY + 12, x + S2 + 4, CY + S2 + 12), 40, fill=(0, 0, 0, 100))
+        im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12))); d = ImageDraw.Draw(im)
+        col = (46, 170, 80) if ok else (214, 38, 50)
+        d.rounded_rectangle((x, CY, x + S2, CY + S2), 40, fill=(255, 255, 255, 250), outline=col + (255,), width=8)
+        e = Image.open(path).convert("RGBA"); e = e.crop(e.getchannel("A").getbbox()); e.thumbnail((S2 - 50, S2 - 50), Image.LANCZOS)
+        im.alpha_composite(e, (x + (S2 - e.width) // 2, CY + (S2 - e.height) // 2)); d = ImageDraw.Draw(im)
+        bx, by = x + S2 - 30, CY - 10
+        d.ellipse((bx - 38, by - 38, bx + 38, by + 38), fill=col + (255,), outline=(255, 255, 255, 255), width=5)
+        if ok: d.line([(bx - 18, by), (bx - 5, by + 14), (bx + 19, by - 14)], fill=WHITE, width=9, joint="curve")
+        else:
+            d.line([(bx - 14, by - 14), (bx + 14, by + 14)], fill=WHITE, width=9); d.line([(bx - 14, by + 14), (bx + 14, by - 14)], fill=WHITE, width=9)
+    for k, (a, b, p1, p2, *mid) in enumerate(json.load(open(os.environ["CARDS"]))):
+        m = mid[0] if mid else (a + b) / 2
+        for j, (s_, e_) in enumerate(((a, m), (m, b))):
+            im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); card(im, 150, p1, False)
+            if j:
+                d = ImageDraw.Draw(im); y = CY + S2 // 2
+                d.line([(440, y), (620, y)], fill=WHITE, width=14); d.polygon([(640, y), (600, y - 30), (600, y + 30)], fill=WHITE)
+                card(im, 680, p2, True)
+            im.save(f"{T}/c{k}_{j}.png"); n = len(inputs) // 2 + 1; inputs += ["-i", f"{T}/c{k}_{j}.png"]
+            fc.append(f"{last}[{n}:v]overlay=0:0:enable='gte(t,{remap(s_) - 0.005:.3f})*lt(t,{remap(e_) - 0.005:.3f})'[cc{k}{j}]"); last = f"[cc{k}{j}]"
+
 # 4) vidéo : morceaux mis bout à bout (image et son ensemble), son nettoyé
 cut = "".join(f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}[v{i}];"
               f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.4f}:d=0.03[a{i}];" for i, (a, b) in enumerate(keep))
