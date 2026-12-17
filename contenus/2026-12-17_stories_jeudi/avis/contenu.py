@@ -1,0 +1,23 @@
+# Jeudi = Avis, avec la méthode de Marina : un vrai commentaire comme point de départ, puis que de la valeur, un fil, pas de sondage ni de quiz, CTA MÉTHODE
+STORIES = [
+ {"bg": "pink", "blocs": [("Hier, une abonnée m'a écrit sous mon Reel :", 50, "white"),
+                          ("« Se priver de tout… à quoi bon ? Un écart, c'est juste se faire plaisir. »", 58, "dark"),
+                          ("Elle a tout compris. Et je vais t'expliquer pourquoi…", 46, "white")]},
+ {"bg": "dark", "blocs": [("Quand tu t'interdis un aliment, ton cerveau ne pense plus qu'à lui.", 56, "white"),
+                          ("Plus c'est interdit, plus l'envie grandit.", 56, "pink"),
+                          ("C'est naturel. Ce n'est pas un manque de volonté.", 48, "white")]},
+ {"bg": "pink", "blocs": [("Alors tu tiens 3 jours… tu craques… tu culpabilises… et tu recommences à zéro le lundi.", 52, "white"),
+                          ("C'est ce cercle qui te fait perdre du poids… puis tout reprendre.", 52, "dark")]},
+ {"bg": "dark", "blocs": [("Ce que tu ne dois PAS faire :", 58, "pink"),
+                          ("supprimer d'un coup le sucre, le pain, le fromage…", 56, "white"),
+                          ("Ton corps se sent en manque… et il en réclame encore plus.", 48, "pink")]},
+ {"bg": "pink", "blocs": [("Ce que tu peux faire :", 58, "dark"),
+                          ("garder les aliments que tu aimes, adapter les quantités et PRÉVOIR tes plaisirs.", 52, "white"),
+                          ("Ton carré de chocolat après le repas. Ta pizza du samedi soir.", 48, "dark")]},
+ {"bg": "dark", "blocs": [("Un plaisir prévu, ce n'est pas un écart.", 60, "pink"),
+                          ("Tu n'as plus de raison de craquer… ni de culpabiliser.", 54, "white"),
+                          ("C'est comme ça que tu perds du poids… et que ça tient dans le temps.", 48, "pink")]},
+ {"bg": "pink", "blocs": [("Toi aussi, tu te prives… et tu finis toujours par craquer ?", 54, "white"),
+                          ("Écris-moi MÉTHODE en message", 66, "dark"),
+                          ("je te montre comment perdre du poids en gardant tes plaisirs.", 46, "white")]},
+]
