@@ -155,6 +155,7 @@ Règles des stories qui marchent (à appliquer) :
 - **Interaction sur chaque série** : quiz Vrai/Faux sur l'idée reçue, puis réponse sur la story suivante (effet suspense, et les réponses boostent la portée).
 - Face caméra dès que possible (elle filme la réponse « En réalité… »).
 - 5 à 8 stories par jour maximum, avec un CTA « écris-moi DÉCLIC » en message.
+- **Retour de Marina (16/12) sur les stories du lundi 14/12 (angle 5)** (dans la fiche Drive « 1. Lundi & Vendredi – Stories valeur + CTA ») : **les jours « Valeur + CTA », pas de sondage ni de quiz vrai/faux, seulement de la VALEUR** qui donne envie de la contacter (« je ne me dis pas que TU ES la personne qui va pouvoir m'aider ») ; story 1 = constat (« vous êtes de plus en plus à me dire que… ») + teasing ; développer chaque idée (corps qui change = naturel, ne plus manger moins : on perd du poids mais pas du GRAS, apporter plus de protéines, pas de privation ni de comptage) ; chaque story doit suivre le fil (la photo des gamelles n'avait pas de lien ; la préparation des repas = un sujet à part) ; CTA final « écris MÉTHODE ». Sondages et quiz restent possibles les autres jours.
 - **Hélène ne partage pas ses Reels en story (28/11)** : ne plus le proposer.
 - Idées reçues encore inutilisées pour les prochains mardis : « Il faut supprimer le pain et les féculents » (« beaucoup de sport » utilisé le 15/12).
 
