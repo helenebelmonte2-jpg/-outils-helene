@@ -1,0 +1,25 @@
+# Vendredi = Valeur + CTA, méthode de Marina (angle 2 : « pas le temps de manger la journée, et le soir je dévore tout »)
+# Que de la valeur, un fil d'une story à l'autre, pas de sondage ni de quiz, CTA MÉTHODE
+STORIES = [
+ {"bg": "pink", "blocs": [("Vous êtes de plus en plus nombreuses à me dire :", 50, "white"),
+                          ("« La journée, je n'ai pas le temps de manger… et le soir, je dévore tout. »", 56, "dark"),
+                          ("Je t'explique pourquoi ça t'arrive… et comment en sortir.", 46, "white")]},
+ {"bg": "dark", "blocs": [("Toute la journée, ton corps tourne à vide.", 56, "white"),
+                          ("Le soir, il réclame tout ce qu'il n'a pas eu.", 56, "pink"),
+                          ("Ce n'est pas un manque de volonté. C'est ton corps qui se protège.", 48, "white")]},
+ {"bg": "pink", "blocs": [("Et le lendemain ? Tu culpabilises…", 54, "white"),
+                          ("alors tu manges encore moins la journée.", 54, "dark"),
+                          ("Et le soir, tu craques encore plus fort. C'est un cercle.", 48, "white")]},
+ {"bg": "dark", "blocs": [("Ce que tu ne dois PAS faire :", 58, "pink"),
+                          ("sauter des repas pour « compenser » ou te serrer la ceinture le soir.", 54, "white"),
+                          ("Tu perds de l'énergie… pas du gras.", 50, "pink")]},
+ {"bg": "pink", "blocs": [("Ce que tu peux faire :", 58, "dark"),
+                          ("un vrai petit-déj avec des protéines, un repas le midi, même rapide, et une collation vers 16 h.", 50, "white"),
+                          ("Le soir, tu arrives avec une faim normale.", 48, "dark")]},
+ {"bg": "dark", "blocs": [("Pas le temps ? Je te comprends : je suis aide-soignante.", 52, "white"),
+                          ("Mon astuce : mes repas sont prêts la veille. Je n'ai plus qu'à ouvrir ma boîte.", 52, "pink"),
+                          ("Ce n'est pas plus de temps qu'il te faut. C'est de l'organisation.", 46, "white")]},
+ {"bg": "pink", "blocs": [("Toi aussi, tu tiens toute la journée… et tu craques le soir ?", 54, "white"),
+                          ("Écris-moi MÉTHODE en message", 66, "dark"),
+                          ("je te montre comment manger à ta faim, même avec tes horaires.", 46, "white")]},
+]
