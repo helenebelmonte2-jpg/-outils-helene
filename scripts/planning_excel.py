@@ -117,7 +117,7 @@ semaine("Semaine du 28-12", "Ma semaine du 28 décembre au 3 janvier 💛", "Fin
  jour("Dimanche 3", 6, "Repos", post="TOFU + MOFU (programmés)", note="🎬 Tournage de la semaine (contenus « nouveau départ » sans régime)")],
  "Janvier = le pic des « je commence lundi ». Tes BOFU « Je commencerai en janvier » et tes appels découverte doivent être prêts dès le 1er.")
 semaine("Semaine du 21-12", "Ma semaine du 21 au 27 décembre 💛", "Semaine de Noël : on programme tout avant le 24, puis repos.", [
- jour("Lundi 21", 0, L, post="TOFU : Remplace ça par ça (GUIDE)\nMOFU + Facebook"),
+ jour("Lundi 21", 0, L, post="TOFU : Ventre ou taille fine – petit-déj (GUIDE)\nMOFU + Facebook"),
  jour("Mardi 22", 1, L, post="TOFU : Ventre ou taille fine – goûter (GUIDE)\nMOFU + Facebook"),
  jour("Mercredi 23", 2, L13, post="TOFU : Les sauces (GUIDE)\nMOFU + Facebook\n⚠️ Tout programmer jusqu'au 27 sur Metricool"),
  jour("Jeudi 24", 3, C, rdv="Réveillon de Noël 🎄", post="TOFU : J'achète / J'achète pas partie 2 (GUIDE)\nStories : 2-3 lifestyle seulement", note="Rien de prévu : prépare le réveillon ✨"),
@@ -132,7 +132,7 @@ semaine("Semaine du 14-12", "Ma semaine du 14 au 20 décembre 💛", "Repos le m
  jour("Jeudi 17", 3, L, post="TOFU : Estomac partie 2 (GUIDE)\nMOFU + Facebook"),
  jour("Vendredi 18", 4, L, post="TOFU : Mythe ou vérité partie 3 (GUIDE)\nMOFU + Facebook"),
  (lambda r: r[:5] + ["💃 Soir : spectacle de Joy"] + r[6:])(jour("Samedi 19", 5, C, rdv="💃 Soir : spectacle de Joy", post="TOFU : Les féculents (GUIDE)\nMOFU + Facebook")),
- (lambda r: r[:3] + ["Sport 🏃‍♀️ tôt, puis 11 h : spectacle de danse de Yael 💃"] + r[4:])(jour("Dimanche 20", 6, "Repos", rdv="💃 11 h : spectacle de danse de Yael", post="TOFU : Ventre ou taille fine – petit-déj (GUIDE)\nMOFU + Facebook", note="🎬 Tournage + programmer la semaine de Noël sur Metricool + remplir « Mes chiffres »"))],
+ (lambda r: r[:3] + ["Sport 🏃‍♀️ tôt, puis 11 h : spectacle de danse de Yael 💃"] + r[4:])(jour("Dimanche 20", 6, "Repos", rdv="💃 11 h : spectacle de danse de Yael", post="TOFU : Remplace ça par ça (GUIDE)\nMOFU + Facebook", note="🎬 Tournage + programmer la semaine de Noël sur Metricool + remplir « Mes chiffres »"))],
  "3 grosses journées (mar, jeu, ven) : sur ces jours-là, seulement 15 min de messages et 10 min de prospection.")
 
 # 2. Contenus à poster
@@ -144,8 +144,8 @@ stock = [["Ven 04/12", "TOFU", "Prise de poids / Perte de poids (v3)", "✓"], [
          ["Dim 06/12", "TOFU", "Les protéines qui accélèrent / ralentissent", "✓"], ["Dim 06/12", "MOFU", "MOFU 2 – Ton corps stocke (vidéo régime)", ""],
          ["Lun 07/12", "TOFU", "Reel d'essai Mythe ou vérité v2 (nouvelle DA)", "✓"], ["Lun 07/12", "MOFU", "MOFU J2 – Motivation (vidéo jean)", ""],
          ["Jeu 17/12", "TOFU", "Estomac partie 2 (GUIDE)", ""], ["Ven 18/12", "TOFU", "Mythe ou vérité partie 3 (GUIDE)", ""],
-         ["Sam 19/12", "TOFU", "Les féculents qui accélèrent / ralentissent (GUIDE)", ""], ["Dim 20/12", "TOFU", "Ventre ou taille fine – petit-déj (GUIDE)", ""],
-         ["Lun 21/12", "TOFU", "Remplace ça par ça (GUIDE)", ""], ["Mar 22/12", "TOFU", "Ventre ou taille fine – goûter (GUIDE)", ""],
+         ["Sam 19/12", "TOFU", "Les féculents qui accélèrent / ralentissent (GUIDE)", ""], ["Dim 20/12", "TOFU", "Remplace ça par ça (GUIDE)", ""],
+         ["Lun 21/12", "TOFU", "Ventre ou taille fine – petit-déj (GUIDE)", ""], ["Mar 22/12", "TOFU", "Ventre ou taille fine – goûter (GUIDE)", ""],
          ["Mer 23/12", "TOFU", "Les sauces qui accélèrent / ralentissent (GUIDE)", ""], ["Jeu 24/12", "TOFU", "J'achète / J'achète pas partie 2 (GUIDE)", ""],
          ["Ven 25/12", "TOFU", "Je commence en janvier (DÉCLIC)", ""],
          ["", "TOFU", "À filmer : « Ça ou ça ? Lequel cale le mieux ? »", ""], ["", "MOFU", "À filmer : vidéo YouTube « Tu manges peu » (→ 6 MOFU)", ""],
