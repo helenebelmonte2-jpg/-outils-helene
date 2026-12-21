@@ -17,7 +17,7 @@ def run(*a): subprocess.run(a, check=True)
 def dur(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
 # 1) vidéo d'origine remise droite (rotation appliquée), 1080x1920, sans déformation
 base = f"{T}/base.mp4"
-run("ffmpeg", "-v", "error", "-y", "-ss", f"{START}", "-to", f"{END}", "-i", BASE, "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}",
+run("ffmpeg", "-v", "error", "-y", "-ss", f"{START}", "-to", f"{END}", "-i", BASE, "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}," + (os.environ.get("VFX","")+"," if os.environ.get("VFX") else "") + f"setsar=1,fps={FPS}",
     "-an", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", base)
 L = dur(base)
 # 2) son : piste d'origine nettoyée (ses réponses) + voix off nettoyée (noms)

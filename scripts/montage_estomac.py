@@ -184,11 +184,11 @@ def _old_pick_listen(dur):
 def clip(i, vt0, dur, png, audio):
     out = f"{T}/c{i:02d}.mp4"; dur = round(dur * FFPS) / FFPS
     runs, lead = frame_plan(vt0, dur); f0 = round(vt0 * FFPS)
-    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
+    g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{(os.environ.get("VFX")+",") if os.environ.get("VFX") else ""}setsar=1,fps={FFPS},split={len(runs)}" + "".join(f"[s{j}]" for j in range(len(runs)))
     parts = []
     if BOOM.get(round(vt0, 3)) and audio[0] != "base":
         kk = BOOM[round(vt0, 3)]; nf = round(dur * FFPS); h = nf // kk + 1
-        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
+        g = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{(os.environ.get("VFX")+",") if os.environ.get("VFX") else ""}setsar=1,fps={FFPS},trim=end_frame={h},setpts=PTS-STARTPTS,split={kk}" + "".join(f"[s{j}]" for j in range(kk))
         parts = [f"[s{j}]{'reverse' if j % 2 else 'null'},setpts=PTS-STARTPTS[r{j}]" for j in range(kk)]; runs = [[f0, f0 + h - 1, 0]]; lead = 0
         vf = g + ";" + ";".join(parts) + ";" + "".join(f"[r{j}]" for j in range(kk)) + f"concat=n={kk}:v=1:a=0,trim=end_frame={nf}[v];[v][1:v]overlay=0:0[vo]"
     for j, (x, y, hold) in enumerate(runs):
