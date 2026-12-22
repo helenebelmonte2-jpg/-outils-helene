@@ -1,0 +1,119 @@
+[
+ [
+  "Les Saint-Jacques",
+  21.85,
+  22.65,
+  2.32,
+  3.22,
+  true,
+  "saint_jacques"
+ ],
+ [
+  "La bûche",
+  32.85,
+  33.38,
+  4.04,
+  4.62,
+  false,
+  "buche"
+ ],
+ [
+  "Les haricots verts",
+  26.55,
+  27.32,
+  5.72,
+  6.34,
+  true,
+  "haricots"
+ ],
+ [
+  "Le foie gras",
+  15.88,
+  16.45,
+  7.6,
+  8.2,
+  false,
+  "foie_gras"
+ ],
+ [
+  "Les chocolats",
+  28.55,
+  29.12,
+  9.32,
+  9.95,
+  false,
+  "chocolats"
+ ],
+ [
+  "Les clémentines",
+  30.8,
+  31.48,
+  10.88,
+  11.92,
+  true,
+  "clementines"
+ ],
+ [
+  "Les chips",
+  8.98,
+  9.62,
+  12.9,
+  13.55,
+  false,
+  "chips"
+ ],
+ [
+  "Les huîtres",
+  1.05,
+  1.9,
+  14.48,
+  15.15,
+  true,
+  "huitres"
+ ],
+ [
+  "Le champagne",
+  11.3,
+  12.08,
+  16.26,
+  16.8,
+  false,
+  "champagne"
+ ],
+ [
+  "Le saumon fumé",
+  6.3,
+  7.22,
+  17.96,
+  18.8,
+  true,
+  "saumon"
+ ],
+ [
+  "Les feuilletés",
+  3.5,
+  4.1,
+  20.02,
+  20.7,
+  false,
+  "feuilletes"
+ ],
+ [
+  "La dinde",
+  13.8,
+  14.3,
+  22.12,
+  23.0,
+  true,
+  "dinde"
+ ],
+ [
+  "Le gratin dauphinois",
+  24.05,
+  25.0,
+  24.02,
+  24.62,
+  false,
+  "gratin"
+ ]
+]

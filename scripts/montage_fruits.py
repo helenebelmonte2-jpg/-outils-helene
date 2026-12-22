@@ -68,8 +68,13 @@ def header(im, state):
     d = ImageDraw.Draw(im); f = XB(58)
     lines = os.environ.get("TITRE", "Les fruits qui accélèrent|ou ralentissent ta perte de poids").split("|")
     w = max(d.textlength(l, font=f) for l in lines) + 70
-    d.rounded_rectangle(((W - w) / 2, 170, (W + w) / 2, 340), 30, fill=PINK + (255,))
-    for k, l in enumerate(lines): d.text((W / 2, 215 + k * 78), l, font=f, fill=WHITE, anchor="mm")
+    # TITLE_BG / TITLE_FG = "r,g,b" et TITLE_Y = haut du cadre : autre style de titre (Reels d'essai)
+    tbg = tuple(int(x) for x in os.environ.get("TITLE_BG", ",".join(map(str, PINK))).split(","))
+    tfg = tuple(int(x) for x in os.environ.get("TITLE_FG", "255,255,255").split(","))
+    ty = int(os.environ.get("TITLE_Y", "170"))
+    d.rounded_rectangle(((W - w) / 2, ty, (W + w) / 2, ty + 170), 30, fill=tbg + (255,))
+    if os.environ.get("TITLE_BORDER"): d.rounded_rectangle(((W - w) / 2, ty, (W + w) / 2, ty + 170), 30, outline=PINK + (255,), width=8)
+    for k, l in enumerate(lines): d.text((W / 2, ty + 45 + k * 78), l, font=f, fill=tfg, anchor="mm")
     aa = 255 if state in (None, "V") else 70; ar = 255 if state in (None, "M") else 70
     # LABELS="bon|mauvais" change les mots ; SWAP=1 met le « mauvais » à gauche (ex. « Ventre » à gauche, « Taille fine » à droite)
     lv, lm = os.environ.get("LABELS", "Accélère|Ralentit").split("|")
