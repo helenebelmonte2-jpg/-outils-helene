@@ -118,8 +118,8 @@ semaine("Semaine du 28-12", "Ma semaine du 28 décembre au 3 janvier 💛", "Fin
  "Janvier = le pic des « je commence lundi ». Tes BOFU « Je commencerai en janvier » et tes appels découverte doivent être prêts dès le 1er.")
 semaine("Semaine du 21-12", "Ma semaine du 21 au 27 décembre 💛", "Semaine de Noël : on programme tout avant le 24, puis repos.", [
  jour("Lundi 21", 0, L, post="TOFU : Ventre ou taille fine – petit-déj (GUIDE)\nMOFU + Facebook"),
- jour("Mardi 22", 1, L, post="TOFU : Ventre ou taille fine – goûter (GUIDE)\nMOFU + Facebook"),
- jour("Mercredi 23", 2, L13, post="TOFU : Les sauces (GUIDE)\nMOFU + Facebook\n⚠️ Tout programmer jusqu'au 27 sur Metricool"),
+ jour("Mardi 22", 1, L, post="TOFU : Les sauces (GUIDE) ✓ posté\nMOFU + Facebook"),
+ jour("Mercredi 23", 2, L13, post="TOFU : Ventre ou taille fine – goûter (GUIDE)\nMOFU + Facebook\n⚠️ Tout programmer jusqu'au 27 sur Metricool"),
  jour("Jeudi 24", 3, C, rdv="Réveillon de Noël 🎄", post="TOFU : J'achète / J'achète pas partie 2 (GUIDE)\nStories : 2-3 lifestyle seulement", note="Rien de prévu : prépare le réveillon ✨"),
  jour("Vendredi 25", 4, "Repos (Noël)", post="TOFU : Je commence en janvier (DÉCLIC, programmé)\nStory « Joyeux Noël » (programmée)", note="Repos total 🎁"),
  jour("Samedi 26", 5, "Repos", post="TOFU + MOFU (programmés)\nStories lifestyle : « Le lendemain des fêtes, je fais quoi ? »", note="Balade digestive 🚶‍♀️ (story !)"),
@@ -145,8 +145,8 @@ stock = [["Ven 04/12", "TOFU", "Prise de poids / Perte de poids (v3)", "✓"], [
          ["Lun 07/12", "TOFU", "Reel d'essai Mythe ou vérité v2 (nouvelle DA)", "✓"], ["Lun 07/12", "MOFU", "MOFU J2 – Motivation (vidéo jean)", ""],
          ["Jeu 17/12", "TOFU", "Estomac partie 2 (GUIDE)", ""], ["Ven 18/12", "TOFU", "Mythe ou vérité partie 3 (GUIDE)", ""],
          ["Sam 19/12", "TOFU", "Les féculents qui accélèrent / ralentissent (GUIDE)", ""], ["Dim 20/12", "TOFU", "Remplace ça par ça (GUIDE)", ""],
-         ["Lun 21/12", "TOFU", "Ventre ou taille fine – petit-déj (GUIDE)", ""], ["Mar 22/12", "TOFU", "Ventre ou taille fine – goûter (GUIDE)", ""],
-         ["Mer 23/12", "TOFU", "Les sauces qui accélèrent / ralentissent (GUIDE)", ""], ["Jeu 24/12", "TOFU", "J'achète / J'achète pas partie 2 (GUIDE)", ""],
+         ["Lun 21/12", "TOFU", "Ventre ou taille fine – petit-déj (GUIDE)", ""], ["Mar 22/12", "TOFU", "Les sauces qui accélèrent / ralentissent (GUIDE)", "✓"],
+         ["Mer 23/12", "TOFU", "Ventre ou taille fine – goûter (GUIDE)", ""], ["Jeu 24/12", "TOFU", "J'achète / J'achète pas partie 2 (GUIDE)", ""],
          ["Ven 25/12", "TOFU", "Je commence en janvier (DÉCLIC)", ""],
          ["", "TOFU", "À filmer : « Ça ou ça ? Lequel cale le mieux ? »", ""], ["", "MOFU", "À filmer : vidéo YouTube « Tu manges peu » (→ 6 MOFU)", ""],
          ["", "BOFU", "À filmer : les 6 BOFU (objections)", ""]]
