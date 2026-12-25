@@ -9,8 +9,8 @@ Préparé à partir de tout le travail fait depuis novembre 2026. Les points « 
 
 - Toujours me répondre en français, en me tutoyant, simple et direct.
 - Mots bannis pour parler de MA méthode : « régime » et « diète ». Toujours dire « rééquilibrage alimentaire ». (« Régime » est OK seulement pour ce que les femmes se disent elles-mêmes, ex. « je commence mon régime lundi », ou pour les régimes médicaux.)
-- Mon histoire : JAMAIS « 10 kg » (ni en public, ni en appel). Dire : « j'ai perdu du poids et je ne l'ai jamais repris ». Le chiffre est OK seulement comme PROMESSE : « j'aide les femmes à perdre jusqu'à 10 kg en 3 mois ».
-- Jamais de photos avant / après (période difficile pour moi).
+- Mon histoire : « j'ai perdu 8 kilos en 3 mois, sans compter une seule calorie, et je ne les ai jamais repris » (jamais « 10 kg » pour moi). La promesse : « jusqu'à 10 kg en 90 jours ».
+- Photos avant / après : OK (validé le 25/12).
 - Jamais de promesse médicale. Éviter « rapidement ».
 - Je n'accompagne PAS les hommes : avec un homme, je reste gentille, je donne un conseil, jamais de proposition d'appel.
 - Pas de vente (filtre santé) : enceinte ou qui allaite, sortie de cancer, traitement lourd, TCA → réponse bienveillante, orientation vers le médecin ou la sage-femme. Avec un traitement léger (thyroïde, tension) : accord du médecin avant de commencer.
@@ -54,8 +54,8 @@ Règles de montage (mes retours, à garder) :
    - Rayonner (garder les habitudes à vie, stabiliser, avoir confiance en soi)
 10. **Mes piliers** (présentés en appel) : l'assiette, les émotions, bouger (la marche suffit), l'organisation, le suivi.
 11. **Ce qu'elles reçoivent** : 3 mois d'accompagnement individuel ; plan alimentaire personnalisé ; programme sportif adapté ; 1 appel de 1 h en visio tous les 15 jours ; suivi par WhatsApp ; questionnaires de départ (profil alimentaire, « Mes 4 questionnaires »). Pas de groupe d'entraide pour l'instant (plus tard, avec plus de clientes).
-12. **Prix** : 990 € pour les 5 premières (5 places, offre lancée le 27/11), puis 1 500 €. En 1 fois ou en 3 fois (3 × 330 €). Jamais de remise. Jamais de prix écrit dans les stories.
-13. **Garantie** : À COMPLÉTER.
+12. **Prix** (annoncé en appel dans cet ordre) : 3 × 345 €, puis 2 × 495 €, puis 900 € si elle règle en une fois. Jamais de remise. Jamais de prix écrit en public.
+13. **Garantie** : si elle a tout appliqué pendant 3 mois (pesée chaque semaine, journal, appels, exercices) et que son tour de taille n'a pas bougé, je la rembourse.
 14. **Conditions / à qui je dis non** : les hommes ; enceinte ou qui allaite ; sortie de cancer ; TCA ; traitement lourd sans accord du médecin.
 15. **Sans quoi** : sans régime, sans privation, sans culpabilité, sans tout peser, sans salle de sport obligatoire. **Mon ingrédient unique** : une méthode de soignante, adaptée aux horaires de dingue, que j'applique moi-même chaque jour.
 16. **Comment je vends** : appel découverte gratuit d'environ 20 min (puis le script de closing de Jonathan). Oui, j'ai déjà eu des appels avec des inconnues (une a dit oui à 990 €, paiement en attente fin novembre).
@@ -91,7 +91,7 @@ Règles de montage (mes retours, à garder) :
 
 ## 3. Moi à l'écran
 
-37. **Mon histoire** : aide-soignante depuis 2009 (EHPAD, HAD, puis préleveuse en labo 2019-2023, aujourd'hui aide-soignante à domicile). Très complexée ado, j'ai pris beaucoup de poids au lycée. Rapport compliqué à la nourriture pendant des années : plusieurs coachs, je perdais puis je reprenais tout, j'avais peur de manger. Le déclic, il y a 2 ans : j'ai compris que la privation ne servait à rien. J'ai perdu du poids et je ne l'ai jamais repris (SANS le chiffre). Aujourd'hui je mange avec plaisir à chaque repas. Ma phrase : « Savoir prendre du temps pour moi a été la meilleure chose que j'ai pu faire, et surtout investir en moi. » J'ai une hernie hiatale et du reflux : j'adapte toute mon alimentation (je peux en parler).
+37. **Mon histoire** : aide-soignante depuis 2009 (EHPAD, HAD, puis préleveuse en labo 2019-2023, aujourd'hui aide-soignante à domicile). Très complexée ado, j'ai pris beaucoup de poids au lycée. Rapport compliqué à la nourriture pendant des années : plusieurs coachs, je perdais puis je reprenais tout, j'avais peur de manger. Le déclic, après ma séparation : j'ai compris que si je ne changeais pas l'image que j'avais de moi, je n'avancerais jamais. J'ai réappris à manger sans avoir peur de la nourriture : 8 kilos en 3 mois, jamais repris. Aujourd'hui je mange avec plaisir à chaque repas. Ma phrase : « Savoir prendre du temps pour moi a été la meilleure chose que j'ai pu faire, et surtout investir en moi. » J'ai une hernie hiatale et du reflux : j'adapte toute mon alimentation (je peux en parler).
 38. **Mes mots** : loyale, bienveillante, organisée, passionnée. En 3 secondes : « la soignante qui t'aide à perdre du poids sans te priver ». Nom affiché Instagram : « Hélène perte de poids sans régime ».
 39. **Comment je parle** : douce, simple, rassurante, concrète. « Pas de régime. Pas de frustration. Pas de culpabilité. », « sans te prendre la tête », « même avec une vie de dingue ».
 40. **Comptes que j'aime** : @celine_beautyfitmum, @vincentvialle (modèles de Reels), compléter si besoin.
@@ -107,8 +107,8 @@ Règles de montage (mes retours, à garder) :
 
 ## 5. Mes preuves
 
-47. **Mes résultats** : j'ai perdu du poids il y a 2 ans et je ne l'ai jamais repris (le chiffre exact : je ne veux PAS qu'il soit dit).
-48. **Résultats clientes** : À COMPLÉTER (2 programmes de 3 mois en cours pour 2 amies depuis le 29/11 : prénoms, résultats et accord à demander). Pas de photo avant / après.
+47. **Mes résultats** : 8 kilos en 3 mois, sans compter une seule calorie, jamais repris (photos avant / après OK).
+48. **Résultats clientes** : À COMPLÉTER (2 programmes de 3 mois en cours pour 2 amies depuis le 29/11 : prénoms, résultats et accord à demander). 
 49. **Comment elles m'ont trouvée** : À COMPLÉTER.
 
 ## 6. Mon contenu
@@ -133,4 +133,4 @@ Règles de montage (mes retours, à garder) :
 
 ---
 
-À COMPLÉTER avec Jarvis : garantie (13), goutte d'eau (30), signe d'investissement (34), résultats des 2 amies (48-49), comptes Instagram préférés (40), micro (57).
+À COMPLÉTER avec Jarvis : goutte d'eau (30), signe d'investissement (34), résultats des 2 amies (48-49), comptes Instagram préférés (40), micro (57).
