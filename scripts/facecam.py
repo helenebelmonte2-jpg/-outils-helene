@@ -39,11 +39,11 @@ keep[-1][1] = min(t1 - t0, keep[-1][1] + 0.35)
 keep = [[t0 + a, t0 + b] for a, b in keep]
 for i in sorted({int(x) for x in os.environ.get("JOIN", "").split(",") if x.strip()}, reverse=True):   # JOIN=0,4 : ne pas couper aux coupes n° 0 et 4 (ex. clignement)
     keep[i:i + 2] = [[keep[i][0], keep[i + 1][1]]]
-if os.environ.get("NOBLINK"):   # NOBLINK=visage.json (scripts/analyse_visage.py) : chaque coupe est déplacée (± 0,45 s, dans le blanc) sur une image yeux ouverts, face caméra
+if os.environ.get("NOBLINK"):   # NOBLINK=visage.json (scripts/analyse_visage.py) : chaque coupe est déplacée (± 0,45 s, dans le blanc) sur une image yeux ouverts, face caméra (NOBLINK_YAW : tolérance de tête tournée, défaut 13°)
     vis = json.load(open(os.environ["NOBLINK"]))
     def ok(t):
         near = [f for tt, f in vis if abs(tt - t) <= 0.11]
-        return near and all(f["blink"] < 0.4 and abs(f["yaw"]) < 13 for f in near)
+        return near and all(f["blink"] < 0.4 and abs(f["yaw"]) < float(os.environ.get("NOBLINK_YAW", 13)) for f in near)
     def best(t, lo, hi):
         if ok(t): return t
         c = [t + s * k / 30 for k in range(1, 14) for s in (1, -1) if lo <= t + s * k / 30 <= hi]
