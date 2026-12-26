@@ -2,6 +2,7 @@
 Usage : WORDS=mots.json python3 facecam.py VIDEO DEBUT FIN "Ligne 1 du hook" "Ligne 2 avec [mot rose]" SORTIE.mp4 [mots_roses]
 - mots.json : [[debut, fin, "mot"], ...] en temps absolus de la vidéo (transcription corrigée à la main si besoin).
 - MAXGAP (défaut 0.5) : un blanc plus long que ça entre deux mots est coupé (il reste 0,15 s avant / après la voix).
+- HOOK_END, OVERLAYS : voir plus bas.
 - SUB_Y (défaut 1480) : hauteur des sous-titres ; HOOK_Y (défaut 200) : hauteur du hook."""
 import sys, os, re, json, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -115,11 +116,18 @@ if os.environ.get("CARDS"):
             im.save(f"{T}/c{k}_{j}.png"); n = len(inputs) // 2 + 1; inputs += ["-i", f"{T}/c{k}_{j}.png"]
             fc.append(f"{last}[{n}:v]overlay=0:0:enable='gte(t,{remap(s_) - 0.005:.3f})*lt(t,{remap(e_) - 0.005:.3f})'[cc{k}{j}]"); last = f"[cc{k}{j}]"
 
+# 3c) OVERLAYS=overlays.json : [[debut, fin, "image_1080x1920.png"], ...] (temps absolus) → images posées par-dessus (photos, carte de profil, CTA)
+if os.environ.get("OVERLAYS"):
+    for k, (a, b, p) in enumerate(json.load(open(os.environ["OVERLAYS"]))):
+        n = len(inputs) // 2 + 1; inputs += ["-i", p]
+        fc.append(f"{last}[{n}:v]overlay=0:0:enable='gte(t,{remap(a) - 0.005:.3f})*lt(t,{remap(b) - 0.005:.3f})'[ov{k}]"); last = f"[ov{k}]"
+
 # 4) vidéo : morceaux mis bout à bout (image et son ensemble), son nettoyé
 cut = "".join(f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}[v{i}];"
               f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.4f}:d=0.03[a{i}];" for i, (a, b) in enumerate(keep))
 cut += "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[vc][ac0];"
-cut += "[ac0]highpass=f=80,afftdn=nr=10:nf=-40,loudnorm=I=-16:TP=-1.5[ac];[vc][1:v]overlay=0:0[v];"
+HE = os.environ.get("HOOK_END")   # HOOK_END=24.3 : le hook disparaît à ce moment (temps absolu), sinon il reste tout le Reel
+cut += "[ac0]highpass=f=80,afftdn=nr=10:nf=-40,loudnorm=I=-16:TP=-1.5[ac];[vc][1:v]overlay=0:0" + (f":enable='lt(t,{remap(float(HE)):.3f})'" if HE else "") + "[v];"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, *inputs, "-filter_complex", cut + ";".join(fc), "-map", last, "-map", "[ac]",
                 "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                 "-movflags", "+faststart", out], check=True)
