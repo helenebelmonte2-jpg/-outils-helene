@@ -1,0 +1,25 @@
+# Lundi 28/12 = Valeur + CTA, méthode de Marina (lien avec le TOFU du soir « Sauter ton petit-déj te fait grossir »)
+# Que de la valeur, un fil d'une story à l'autre, pas de sondage ni de quiz, CTA MÉTHODE
+STORIES = [
+ {"bg": "pink", "blocs": [("Vous êtes de plus en plus nombreuses à me dire :", 50, "white"),
+                          ("« Le matin, je ne mange rien… je pensais que ça m'aiderait à maigrir. »", 56, "dark"),
+                          ("Je t'explique pourquoi c'est souvent l'inverse.", 46, "white")]},
+ {"bg": "dark", "blocs": [("Quand tu sautes le petit-déj, ton corps ne comprend pas que tu veux perdre du gras.", 52, "white"),
+                          ("Il croit qu'il va manquer.", 58, "pink"),
+                          ("Alors il économise… et il stocke.", 50, "white")]},
+ {"bg": "pink", "blocs": [("Et vers 10 h 30 ? Le coup de barre.", 54, "white"),
+                          ("Puis le midi, ou le soir, tu as une faim énorme.", 54, "dark"),
+                          ("Ce n'est pas un manque de volonté. C'est ton corps qui réclame.", 48, "white")]},
+ {"bg": "dark", "blocs": [("Ce que tu ne dois PAS faire :", 58, "pink"),
+                          ("tenir le plus longtemps possible sans manger pour « économiser » des calories.", 52, "white"),
+                          ("Tu perds de l'énergie… pas du gras.", 50, "pink")]},
+ {"bg": "pink", "blocs": [("Ce que tu peux faire :", 58, "dark"),
+                          ("un petit-déj simple, avec des protéines : fromage blanc ou skyr, flocons d'avoine, fruits rouges.", 50, "white"),
+                          ("Ça cale jusqu'à midi.", 50, "dark")]},
+ {"bg": "dark", "blocs": [("Pas faim le matin ? Pas le temps ?", 54, "white"),
+                          ("Moi, je me lève à 5 h pour aller travailler : mon petit-déj est prêt la veille, et je l'emporte.", 50, "pink"),
+                          ("Ce n'est pas plus de temps qu'il te faut. C'est de l'organisation.", 46, "white")]},
+ {"bg": "pink", "blocs": [("Toi aussi, tu sautes ton petit-déj… et tu craques plus tard ?", 54, "white"),
+                          ("Écris-moi MÉTHODE en message", 66, "dark"),
+                          ("je te montre comment manger le matin, même avec tes horaires.", 46, "white")]},
+]
