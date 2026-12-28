@@ -39,6 +39,8 @@ keep[-1][1] = min(t1 - t0, keep[-1][1] + 0.35)
 keep = [[t0 + a, t0 + b] for a, b in keep]
 for i in sorted({int(x) for x in os.environ.get("JOIN", "").split(",") if x.strip()}, reverse=True):   # JOIN=0,4 : ne pas couper aux coupes n° 0 et 4 (ex. clignement)
     keep[i:i + 2] = [[keep[i][0], keep[i + 1][1]]]
+if os.environ.get("DROPEMPTY"):   # DROPEMPTY=1 : supprime les morceaux où aucun mot n'est dit (bruit de fond pris pour de la voix)
+    keep = [k for k in keep if any(w[1] > k[0] + 0.05 and w[0] < k[1] - 0.05 for w in words)]
 if os.environ.get("NOBLINK"):   # NOBLINK=visage.json (scripts/analyse_visage.py) : chaque coupe est déplacée (± 0,45 s, dans le blanc) sur une image yeux ouverts, face caméra (NOBLINK_YAW : tolérance de tête tournée, défaut 13°)
     vis = json.load(open(os.environ["NOBLINK"]))
     def ok(t):
