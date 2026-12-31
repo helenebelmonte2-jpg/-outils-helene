@@ -1,7 +1,7 @@
 import json, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F="/usr/share/fonts/opentype/inter/"; XB=lambda s: ImageFont.truetype(F+"Inter-ExtraBold.otf",s)
-W,H=1080,1920; BLACK=(15,15,15); PINK=(232,64,110)
+W,H=1080,1920; BLACK=(15,15,15); PINK=(232,80,143)
 COL={"M":(220,48,48),"B":(242,148,24),"E":(34,168,88)}; LAB={"M":"MAUVAIS","B":"BON","E":"EXCELLENT"}
 def new(): return Image.new("RGBA",(W,H),(0,0,0,0))
 def shadow(im,box,r):
