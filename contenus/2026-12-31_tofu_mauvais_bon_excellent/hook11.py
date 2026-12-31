@@ -21,4 +21,4 @@ def hook(path,l1,l2,y0=200):
                 d.text((x,cy),p,font=f,fill=ROSE,anchor="lm"); x+=tw+18
             else: d.text((x,cy),p,font=f,fill="white",anchor="lm"); x+=tw
     im.save(path)
-hook("hook_rose.png","Mauvais, bon ou excellent","pour [perdre du poids] ?")
+hook("hook_rose.png","Mauvais, bon ou excellent","pour [perdre du poids] ?",y0=360)
